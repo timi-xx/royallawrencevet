@@ -77,6 +77,7 @@ export function ConsultationSection({
           <img
             src={CONSULTATION_IMAGE_SRC}
             alt="Veterinarian examining poultry with a stethoscope"
+            loading="lazy"
             decoding="async"
             className="block aspect-[4/3] w-full rounded-[7px] object-cover object-top [filter:saturate(0.84)_sepia(0.08)_contrast(1.03)]"
           />

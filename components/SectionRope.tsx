@@ -58,10 +58,9 @@ interface RopeGeometry {
 const HORIZONTAL_BAND_PX = 95;
 const SCROLL_LERP = 0.22;
 
-/** Rounds to 0.5px increments to keep SVG path strings compact and fast to parse. */
+/** Rounds to whole integers to keep SVG path strings compact and fast to parse/paint. */
 function f(n: number): string {
-  const r = Math.round(n * 2) / 2;
-  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+  return String(Math.round(n));
 }
 
 function makeBuckets(): BraidBuckets {
@@ -133,17 +132,12 @@ function appendBraidedStraight(
     const fBotX = fx - nx * hw - tx * sk;
     const fBotY = fy - ny * hw - ty * sk;
 
-    const fMidX = fx + tx * pitch * 0.14;
-    const fMidY = fy + ty * pitch * 0.14;
-    const bMidX = bx - tx * pitch * 0.08;
-    const bMidY = by - ty * pitch * 0.08;
-
-    const strandD = `M${f(bBotX)} ${f(bBotY)}Q${f(bMidX)} ${f(bMidY)} ${f(bTopX)} ${f(bTopY)}L${f(fTopX)} ${f(fTopY)}Q${f(fMidX)} ${f(fMidY)} ${f(fBotX)} ${f(fBotY)}Z`;
+    const strandD = `M${f(bBotX)} ${f(bBotY)}L${f(bTopX)} ${f(bTopY)} ${f(fTopX)} ${f(fTopY)} ${f(fBotX)} ${f(fBotY)}Z`;
     if (k % 2 === 0) buckets.bodyGoldD.push(strandD);
     else buckets.bodyDarkD.push(strandD);
 
     buckets.creaseD.push(
-      `M${f(bBotX)} ${f(bBotY)}Q${f(bMidX)} ${f(bMidY)} ${f(bTopX)} ${f(bTopY)}`
+      `M${f(bBotX)} ${f(bBotY)}L${f(bTopX)} ${f(bTopY)}`
     );
 
     const crx = cx - tx * halfBand * 0.12;
@@ -151,16 +145,18 @@ function appendBraidedStraight(
     const cHw = hw * 0.68;
     const cSk = skew * 0.68 * 0.48;
     buckets.crownD.push(
-      `M${f(crx - nx * cHw - tx * cSk)} ${f(cry - ny * cHw - ty * cSk)}Q${f(crx + tx * pitch * 0.09)} ${f(cry + ty * pitch * 0.09)} ${f(crx + nx * cHw + tx * cSk)} ${f(cry + ny * cHw + ty * cSk)}`
+      `M${f(crx - nx * cHw - tx * cSk)} ${f(cry - ny * cHw - ty * cSk)}L${f(crx + nx * cHw + tx * cSk)} ${f(cry + ny * cHw + ty * cSk)}`
     );
 
-    const sHw = hw * 0.42;
-    const sSk = skew * 0.42 * 0.42;
-    const shx = cx + tx * halfBand * 0.08;
-    const shy = cy + ty * halfBand * 0.08;
-    buckets.sheenD.push(
-      `M${f(shx - nx * sHw - tx * sSk)} ${f(shy - ny * sHw - ty * sSk)}L${f(shx + nx * sHw + tx * sSk)} ${f(shy + ny * sHw + ty * sSk)}`
-    );
+    if (sw >= 5.5) {
+      const sHw = hw * 0.42;
+      const sSk = skew * 0.42 * 0.42;
+      const shx = cx + tx * halfBand * 0.08;
+      const shy = cy + ty * halfBand * 0.08;
+      buckets.sheenD.push(
+        `M${f(shx - nx * sHw - tx * sSk)} ${f(shy - ny * sHw - ty * sSk)}L${f(shx + nx * sHw + tx * sSk)} ${f(shy + ny * sHw + ty * sSk)}`
+      );
+    }
   }
 }
 
@@ -268,17 +264,12 @@ function appendBraidedCurve(
     const fBotX = pF.x - pF.nx * hw - pF.tx * sk;
     const fBotY = pF.y - pF.ny * hw - pF.ty * sk;
 
-    const fMidX = pF.x + pF.tx * pitch * 0.14;
-    const fMidY = pF.y + pF.ty * pitch * 0.14;
-    const bMidX = pB.x - pB.tx * pitch * 0.08;
-    const bMidY = pB.y - pB.ty * pitch * 0.08;
-
-    const strandD = `M${f(bBotX)} ${f(bBotY)}Q${f(bMidX)} ${f(bMidY)} ${f(bTopX)} ${f(bTopY)}L${f(fTopX)} ${f(fTopY)}Q${f(fMidX)} ${f(fMidY)} ${f(fBotX)} ${f(fBotY)}Z`;
+    const strandD = `M${f(bBotX)} ${f(bBotY)}L${f(bTopX)} ${f(bTopY)} ${f(fTopX)} ${f(fTopY)} ${f(fBotX)} ${f(fBotY)}Z`;
     if (k % 2 === 0) buckets.bodyGoldD.push(strandD);
     else buckets.bodyDarkD.push(strandD);
 
     buckets.creaseD.push(
-      `M${f(bBotX)} ${f(bBotY)}Q${f(bMidX)} ${f(bMidY)} ${f(bTopX)} ${f(bTopY)}`
+      `M${f(bBotX)} ${f(bBotY)}L${f(bTopX)} ${f(bTopY)}`
     );
 
     if (isBackLayer) continue;
@@ -290,14 +281,16 @@ function appendBraidedCurve(
     const cHw = hw * 0.68;
     const cSk = skew * 0.68 * 0.48;
     buckets.crownD.push(
-      `M${f(pCr.x - pCr.nx * cHw - pCr.tx * cSk)} ${f(pCr.y - pCr.ny * cHw - pCr.ty * cSk)}Q${f(pCr.x + pCr.tx * pitch * 0.09)} ${f(pCr.y + pCr.ty * pitch * 0.09)} ${f(pCr.x + pCr.nx * cHw + pCr.tx * cSk)} ${f(pCr.y + pCr.ny * cHw + pCr.ty * cSk)}`
+      `M${f(pCr.x - pCr.nx * cHw - pCr.tx * cSk)} ${f(pCr.y - pCr.ny * cHw - pCr.ty * cSk)}L${f(pCr.x + pCr.nx * cHw + pCr.tx * cSk)} ${f(pCr.y + pCr.ny * cHw + pCr.ty * cSk)}`
     );
 
-    const sHw = hw * 0.42;
-    const sSk = skew * 0.42 * 0.42;
-    buckets.sheenD.push(
-      `M${f(pC.x - pC.nx * sHw - pC.tx * sSk + pC.tx * halfBand * 0.08)} ${f(pC.y - pC.ny * sHw - pC.ty * sSk + pC.ty * halfBand * 0.08)}L${f(pC.x + pC.nx * sHw + pC.tx * sSk + pC.tx * halfBand * 0.08)} ${f(pC.y + pC.ny * sHw + pC.ty * sSk + pC.ty * halfBand * 0.08)}`
-    );
+    if (sw >= 5.5) {
+      const sHw = hw * 0.42;
+      const sSk = skew * 0.42 * 0.42;
+      buckets.sheenD.push(
+        `M${f(pC.x - pC.nx * sHw - pC.tx * sSk + pC.tx * halfBand * 0.08)} ${f(pC.y - pC.ny * sHw - pC.ty * sSk + pC.ty * halfBand * 0.08)}L${f(pC.x + pC.nx * sHw + pC.tx * sSk + pC.tx * halfBand * 0.08)} ${f(pC.y + pC.ny * sHw + pC.ty * sSk + pC.ty * halfBand * 0.08)}`
+      );
+    }
   }
 }
 
@@ -325,8 +318,8 @@ function buildHybridSpiralGeometry(
 
   const sw = isDesktop ? 8.2 : isTablet ? 6.4 : 4.8;
   const backSw = sw * 0.78;
-  const braidPitch = isDesktop ? 6.8 : isTablet ? 5.6 : 4.4;
-  const marginBraidPitch = isDesktop ? 9.5 : isTablet ? 7.4 : 5.4;
+  const braidPitch = isDesktop ? 8.6 : isTablet ? 7.0 : 5.4;
+  const marginBraidPitch = isDesktop ? 11.5 : isTablet ? 8.8 : 6.6;
 
   const ringPitch = isDesktop ? 34 : isTablet ? 28 : 22;
   const tuckY = isDesktop ? 19 : isTablet ? 15.5 : 12;
@@ -444,7 +437,7 @@ function buildHybridSpiralGeometry(
           { x: nextTopX, y: topY },
           10
         );
-        appendBraidedCurve(backBuckets, backRing, backSw, braidPitch * 1.12, true);
+        appendBraidedCurve(backBuckets, backRing, backSw, braidPitch * 1.38, true);
         cursorS += backRing.totalLength;
       } else {
         lastBotX = botX;
@@ -617,6 +610,14 @@ export function SectionRope() {
   const geometryRef = useRef<RopeGeometry | null>(null);
   const measureKeyRef = useRef("");
   const reducedMotionRef = useRef(false);
+  const isOnScreenRef = useRef(true);
+  const layoutMetricsRef = useRef({
+    docWrapperTop: 0,
+    maxScroll: 0,
+    viewportHeight: 0,
+  });
+  const lastDashRef = useRef<number | null>(null);
+  const lastTasselOpacityRef = useRef<number | null>(null);
   const currentProgressRef = useRef(0);
   const targetProgressRef = useRef(0);
   const rafRef = useRef<number | null>(null);
@@ -626,33 +627,37 @@ export function SectionRope() {
   const paintProgress = useCallback((progress: number) => {
     const maskPath = maskPathRef.current;
     if (maskPath) {
-      maskPath.setAttribute("stroke-dashoffset", ((1 - progress) * 1000).toFixed(2));
+      const nextDash = Math.round((1 - progress) * 10000) / 10;
+      if (lastDashRef.current === null || Math.abs(nextDash - lastDashRef.current) >= 0.2) {
+        lastDashRef.current = nextDash;
+        maskPath.setAttribute("stroke-dashoffset", String(nextDash));
+      }
     }
     if (tasselRef.current) {
       const tasselOpacity =
-        progress <= 0.92 ? 0 : Math.min(1, (progress - 0.92) / 0.08);
-      tasselRef.current.style.opacity = tasselOpacity.toFixed(2);
+        progress <= 0.92
+          ? 0
+          : Math.round(Math.min(1, (progress - 0.92) / 0.08) * 100) / 100;
+      if (lastTasselOpacityRef.current !== tasselOpacity) {
+        lastTasselOpacityRef.current = tasselOpacity;
+        tasselRef.current.style.opacity = String(tasselOpacity);
+      }
     }
   }, []);
 
+  // Pure arithmetic during scroll — ZERO forced layout reads (getBoundingClientRect/scrollHeight).
   const computeTargetProgress = useCallback((): number => {
     const geom = geometryRef.current;
-    const container = containerRef.current;
-    if (!geom || !container) return 0;
+    if (!geom) return 0;
     if (reducedMotionRef.current) return 1;
 
-    const rect = container.getBoundingClientRect();
-    const docWrapperTop = rect.top + window.scrollY;
-    const viewportTrigger = window.scrollY + window.innerHeight * 0.78;
-    const maxScroll = Math.max(
-      0,
-      document.documentElement.scrollHeight - window.innerHeight
-    );
-
-    if (maxScroll > 0 && window.scrollY >= maxScroll - 24) {
+    const { docWrapperTop, maxScroll, viewportHeight } = layoutMetricsRef.current;
+    const scrollY = window.scrollY;
+    if (maxScroll > 0 && scrollY >= maxScroll - 24) {
       return 1;
     }
 
+    const viewportTrigger = scrollY + viewportHeight * 0.78;
     return interpolateProgress(
       viewportTrigger - docWrapperTop,
       geom.knots,
@@ -661,7 +666,7 @@ export function SectionRope() {
   }, []);
 
   const scheduleTick = useCallback(() => {
-    if (rafRef.current !== null) return;
+    if (rafRef.current !== null || !isOnScreenRef.current) return;
 
     const step = () => {
       rafRef.current = null;
@@ -669,6 +674,10 @@ export function SectionRope() {
         currentProgressRef.current = 1;
         targetProgressRef.current = 1;
         paintProgress(1);
+        return;
+      }
+
+      if (!isOnScreenRef.current) {
         return;
       }
 
@@ -693,6 +702,13 @@ export function SectionRope() {
     if (!container || !parent) return;
 
     const parentRect = parent.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    layoutMetricsRef.current = {
+      docWrapperTop: parentRect.top + window.scrollY,
+      maxScroll: Math.max(0, document.documentElement.scrollHeight - viewportHeight),
+      viewportHeight,
+    };
+
     const selectors = [
       "#about",
       "#services",
@@ -720,6 +736,8 @@ export function SectionRope() {
 
     const next = buildHybridSpiralGeometry(wKey, hKey, dividers);
     geometryRef.current = next;
+    lastDashRef.current = null;
+    lastTasselOpacityRef.current = null;
     setGeometry(next);
   }, []);
 
@@ -741,6 +759,32 @@ export function SectionRope() {
     mq.addEventListener("change", handleMotionChange);
     return () => mq.removeEventListener("change", handleMotionChange);
   }, [computeTargetProgress, paintProgress, scheduleTick]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isOnScreenRef.current = entry.isIntersecting;
+        if (entry.isIntersecting && !reducedMotionRef.current) {
+          targetProgressRef.current = computeTargetProgress();
+          scheduleTick();
+        } else if (!entry.isIntersecting && rafRef.current !== null) {
+          window.cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
+      },
+      { rootMargin: "120px 0px 120px 0px" }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [computeTargetProgress, scheduleTick]);
 
   useEffect(() => {
     let measureRaf: number | null = null;
@@ -785,7 +829,13 @@ export function SectionRope() {
     targetProgressRef.current = initial;
     paintProgress(initial);
 
+    // Static rendering when reduced motion is preferred — do not attach a scroll listener.
+    if (reducedMotionRef.current) {
+      return;
+    }
+
     function onScroll() {
+      if (!isOnScreenRef.current) return;
       targetProgressRef.current = computeTargetProgress();
       scheduleTick();
     }
@@ -815,7 +865,7 @@ export function SectionRope() {
           width={geometry.width}
           height={geometry.height}
           viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          className="block h-full w-full overflow-visible"
+          className="block h-full w-full overflow-hidden"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -933,13 +983,15 @@ export function SectionRope() {
               strokeLinecap="round"
               opacity="0.93"
             />
-            <path
-              d={geometry.front.sheenD}
-              stroke="#fff7d8"
-              strokeWidth={Math.max(0.7, sw * 0.11)}
-              strokeLinecap="round"
-              opacity="0.88"
-            />
+            {geometry.front.sheenD && (
+              <path
+                d={geometry.front.sheenD}
+                stroke="#fff7d8"
+                strokeWidth={Math.max(0.7, sw * 0.11)}
+                strokeLinecap="round"
+                opacity="0.88"
+              />
+            )}
             <path
               d={geometry.front.creaseD}
               stroke="#563405"
