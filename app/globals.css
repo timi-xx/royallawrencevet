@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces and backgrounds */
+  --bg-base: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #F3E9D2;
+  --bg-brand: #0B1D51;
+
+  /* Brand and accents */
+  --brand-navy: #0B1D51;
+  --brand-blue-hover: #153280;
+  --brand-gold: #D4AF37;
+  --brand-gold-dark: #9A7B1C;
+  --brand-gold-hover: #C5A028;
+
+  /* Typography colors */
+  --text-heading: #0B1D51;
+  --text-primary: #1E2433;
+  --text-muted: #525E75;
+  --text-on-dark: #FAF8F5;
+  --text-on-dark-muted: rgba(250, 248, 245, 0.8);
+  --text-on-gold: #0B1D51;
+
+  /* Status colors */
+  --state-success: #114B3C;
+  --state-success-bg: #ECF5F2;
+  --state-open: #0E5A6F;
+  --state-open-bg: #EAF4F7;
+  --state-open-border: rgba(14, 90, 111, 0.3);
+  --state-emergency: #8B1E24;
+  --state-emergency-hover: #6E161B;
+  --state-emergency-bg: #FDF2F2;
+  --state-emergency-border: rgba(139, 30, 36, 0.28);
+
+  /* Borders, shadows, radii */
+  --border-gold: rgba(212, 175, 55, 0.3);
+  --border-gold-strong: rgba(212, 175, 55, 0.58);
+  --border-subtle: rgba(11, 29, 81, 0.12);
+  --border-on-dark: rgba(212, 175, 55, 0.32);
+  --shadow-card: 0 8px 24px rgba(11, 29, 81, 0.06);
+  --shadow-card-hover: 0 14px 36px rgba(11, 29, 81, 0.1);
+  --shadow-modal: 0 24px 64px rgba(11, 29, 81, 0.28);
+
+  --font-heading: var(--font-playfair-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: var(--font-cinzel), var(--font-playfair-display), Georgia, serif;
+}
+
+@theme inline {
+  --color-ivory: var(--bg-base);
+  --color-surface: var(--bg-surface);
+  --color-champagne: var(--bg-secondary);
+  --color-navy: var(--brand-navy);
+  --color-sapphire: var(--brand-blue-hover);
+  --color-gold: var(--brand-gold);
+  --color-gold-dark: var(--brand-gold-dark);
+  --color-gold-hover: var(--brand-gold-hover);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-success: var(--state-success);
+  --color-success-bg: var(--state-success-bg);
+  --color-open: var(--state-open);
+  --color-open-bg: var(--state-open-bg);
+  --color-emergency: var(--state-emergency);
+  --color-emergency-hover: var(--state-emergency-hover);
+  --color-emergency-bg: var(--state-emergency-bg);
+
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-sans);
+  --font-brand: var(--font-brand);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-modal: var(--shadow-modal);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-base);
+}
+
+/* Homepage-only pre-paint cover matching RoyalIntro's backdrop to prevent a first-frame flash */
+html[data-rl-intro="pending"] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Keep scrollbar gutter stable while the homepage is locked behind the intro */
+html:has([data-rl-page-reveal]) {
+  scrollbar-gutter: stable;
+}
+
+html[data-rl-intro="pending"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(
+    circle at 50% 48%,
+    #ffffff 0%,
+    #faf6ec 56%,
+    #f0e6d0 100%
+  );
+  pointer-events: auto;
+}
+
+/* Coordinated homepage emergence during RoyalIntro exit (unset when idle / returning) */
+[data-rl-page-reveal="active"] {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.992);
+}
+
+[data-rl-page-reveal="revealing"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rl-page-reveal="active"],
+  [data-rl-page-reveal="revealing"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Clear, high-contrast keyboard focus styles across light and dark surfaces */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--brand-gold-dark);
+  outline-offset: 3px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: var(--brand-gold);
+}
+
+/* Tightly framed feathered RL crest inside the 1040x300 SVG */
+.crest-frame {
+  position: relative;
+  width: calc(var(--crest-h) * 1.02);
+  height: var(--crest-h);
+  flex: 0 0 calc(var(--crest-h) * 1.02);
+  overflow: hidden;
+}
+
+.crest-frame img {
+  position: absolute;
+  max-width: none;
+  width: 429.75%;
+  height: auto;
+  left: -19.01%;
+  top: -2.52%;
+  display: block;
+}
+
+/* Directional scrim overlays for the full-bleed hero */
+.hero-scrim {
+  background: linear-gradient(
+    95deg,
+    rgba(11, 29, 81, 0.90) 0%,
+    rgba(11, 29, 81, 0.76) 36%,
+    rgba(11, 29, 81, 0.44) 64%,
+    rgba(11, 29, 81, 0.18) 100%
+  );
+}
+
+@media (max-width: 900px) {
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 29, 81, 0.88) 0%,
+      rgba(11, 29, 81, 0.78) 60%,
+      rgba(11, 29, 81, 0.68) 100%
+    );
+  }
+}
+
+/* Eyebrow decorative leading rule */
+.eyebrow-rule::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  flex: 0 0 24px;
+  background: var(--eyebrow-rule-color, var(--brand-gold));
+}
+
+/* Nav link animated underline */
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--brand-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
