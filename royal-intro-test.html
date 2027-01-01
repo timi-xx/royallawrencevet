@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Veterinary Clinic — Royal Intro Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ivory: #faf8f5;
+      --cream: #f3e9d2;
+      --navy: #0b1d51;
+      --navy-hover: #153280;
+      --gold: #d4af37;
+      --gold-dark: #9a7b1c;
+      --gold-light: #f4dc91;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* ================= FULLSCREEN ROYAL INTRO OVERLAY ================= */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 48%, #ffffff 0%, #faf6ec 56%, #f0e6d0 100%);
+      overflow: hidden;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #intro.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .stage {
+      width: min(96vw, calc(96vh * 16 / 9), 1360px);
+      max-height: 96vh;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    svg#royal-stage {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .skip-btn {
+      position: fixed;
+      top: clamp(0.85rem, 2.5vw, 1.65rem);
+      right: clamp(0.85rem, 2.5vw, 2rem);
+      z-index: 310;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .skip-btn:hover {
+      background: #ffffff;
+      border-color: var(--gold-dark);
+    }
+
+    .skip-btn:focus-visible,
+    .replay-btn:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    /* Subtle breathing sway on framing feathers once grown */
+    .v1-sway-l {
+      transform-box: view-box;
+      transform-origin: 223px 638px;
+      animation: swayL 7.2s ease-in-out infinite;
+    }
+    .v1-sway-r {
+      transform-box: view-box;
+      transform-origin: 977px 638px;
+      animation: swayR 7.6s ease-in-out infinite;
+    }
+    .v2-sway-t {
+      transform-box: view-box;
+      transform-origin: 321px 128px;
+      animation: swayT 7.8s ease-in-out infinite;
+    }
+    .v2-sway-b {
+      transform-box: view-box;
+      transform-origin: 321px 547px;
+      animation: swayB 8.2s ease-in-out infinite;
+    }
+
+    @keyframes swayL {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(0.75deg); }
+    }
+    @keyframes swayR {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-0.75deg); }
+    }
+    @keyframes swayT {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-0.45deg); }
+    }
+    @keyframes swayB {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(0.45deg); }
+    }
+
+    /* Ambient floating gold dust & sparkles inside SVG */
+    .sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .sparkle.s2 { animation-delay: 0.6s; animation-duration: 3.7s; }
+    .sparkle.s3 { animation-delay: 1.3s; animation-duration: 2.9s; }
+    .sparkle.s4 { animation-delay: 0.9s; animation-duration: 4.1s; }
+    .sparkle.s5 { animation-delay: 1.8s; animation-duration: 3.4s; }
+    .sparkle.s6 { animation-delay: 0.3s; animation-duration: 3.9s; }
+
+    .mote {
+      animation: moteFloat 5.2s ease-in-out infinite;
+    }
+    .mote.m2 { animation-delay: 1.2s; animation-duration: 6.1s; }
+    .mote.m3 { animation-delay: 2.1s; animation-duration: 4.8s; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50%      { transform: scale(0.45) rotate(22deg); opacity: 0.25; }
+    }
+
+    @keyframes moteFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.45; }
+      50%      { transform: translateY(-10px); opacity: 0.9; }
+    }
+
+    /* ================= CURTAIN STAGE STATES ================= */
+    #curtain-stage {
+      opacity: 0;
+      transform-box: view-box;
+      transform-origin: 600px 338px;
+      transform: translateY(-16px) scale(0.95);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    #intro.show-curtain #curtain-stage {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Closed curtain panels (View 4) part cleanly outward */
+    #v4-left-wrap,
+    #v4-right-wrap {
+      transform-box: view-box;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.35s;
+    }
+
+    #v4-seam {
+      transition: opacity 0.2s ease;
+    }
+
+    #v4-cords {
+      transition: opacity 0.38s ease;
+    }
+
+    #intro.open-curtain #v4-left-wrap {
+      transform: translateX(-330px);
+      opacity: 0;
+    }
+
+    #intro.open-curtain #v4-right-wrap {
+      transform: translateX(330px);
+      opacity: 0;
+    }
+
+    #intro.open-curtain #v4-seam,
+    #intro.open-curtain #v4-cords {
+      opacity: 0;
+    }
+
+    /* Open tied-back drapes (View 3) settle gracefully into view */
+    #v3-left-wrap,
+    #v3-right-wrap {
+      transform-box: view-box;
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, opacity 0.6s ease 0.06s;
+    }
+
+    #v3-left-wrap { transform: translateX(130px); }
+    #v3-right-wrap { transform: translateX(-130px); }
+
+    #intro.open-curtain #v3-left-wrap,
+    #intro.open-curtain #v3-right-wrap {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    /* ================= INLINE ROYAL LOGO REVEAL ================= */
+    #royal-logo-reveal {
+      opacity: 0;
+      transform-box: view-box;
+      transform-origin: 600px 350px;
+      transform: scale(0.92);
+      transition: opacity 0.5s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #intro.reveal-logo #royal-logo-reveal {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .logo-shield-draw {
+      stroke-dasharray: 920;
+      stroke-dashoffset: 920;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+    }
+
+    #intro.reveal-logo .logo-shield-draw {
+      stroke-dashoffset: 0;
+    }
+
+    .logo-shield-fill {
+      opacity: 0;
+      transition: opacity 0.48s ease 0.32s;
+    }
+
+    #intro.reveal-logo .logo-shield-fill {
+      opacity: 1;
+    }
+
+    .logo-feather-l {
+      transform-box: fill-box;
+      transform-origin: 95% 95%;
+      transform: rotate(-16deg) scale(0.82);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.45s ease 0.2s;
+    }
+
+    .logo-feather-r {
+      transform-box: fill-box;
+      transform-origin: 5% 95%;
+      transform: rotate(16deg) scale(0.82);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.45s ease 0.2s;
+    }
+
+    #intro.reveal-logo .logo-feather-l,
+    #intro.reveal-logo .logo-feather-r {
+      transform: rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
+    .logo-inner-details {
+      opacity: 0;
+      transition: opacity 0.5s ease 0.48s;
+    }
+
+    #intro.reveal-logo .logo-inner-details {
+      opacity: 1;
+    }
+
+    .logo-wordmark {
+      opacity: 0;
+      transform-box: view-box;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease 0.9s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.9s;
+    }
+
+    #intro.reveal-logo .logo-wordmark {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= MAIN PAGE REVEALED BENEATH ================= */
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2.5rem 1.5rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 52%),
+        var(--ivory);
+    }
+
+    .hero-card {
+      width: min(100%, 680px);
+      text-align: center;
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(1.75rem, 5vw, 3.5rem);
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 24px 60px rgba(11, 29, 81, 0.08);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease 0.15s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    body.revealed .hero-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eyebrow {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+
+    .subtitle {
+      max-width: 46ch;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #525e75;
+    }
+
+    .gold-rule {
+      width: 84px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin-block: 0.35rem;
+    }
+
+    .replay-btn {
+      margin-top: 0.35rem;
+      padding: 0.78rem 1.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: #c5a028;
+      transform: translateY(-1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .v1-sway-l, .v1-sway-r, .v2-sway-t, .v2-sway-b,
+      .sparkle, .mote {
+        animation: none !important;
+      }
+      #intro, #intro *, .hero-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+  <!-- ================= COMBINED ROYAL INTRO TEST ================= -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Royal Veterinary Clinic intro preview">
+    <button id="skip-btn" class="skip-btn" type="button">Skip</button>
+
+    <div class="stage">
+      <svg
+        id="royal-stage"
+        viewBox="0 0 1200 675"
+        width="1200"
+        height="675"
+        role="img"
+        aria-label="Royal gold feathers frame the edges while golden velvet curtains open to reveal the Royal Veterinary Clinic crest"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <!-- Feather gold gradients (shared by View 1 & View 2) -->
+          <linearGradient id="plumeGoldA" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#875d24" />
+            <stop offset="32%" stop-color="#c49547" />
+            <stop offset="68%" stop-color="#ebd091" />
+            <stop offset="100%" stop-color="#a87a34" />
+          </linearGradient>
+          <linearGradient id="plumeGoldB" x1="0" y1="1" x2="0.8" y2="0">
+            <stop offset="0%" stop-color="#9e7232" />
+            <stop offset="40%" stop-color="#d7b164" />
+            <stop offset="76%" stop-color="#f7e4b4" />
+            <stop offset="100%" stop-color="#b98a3f" />
+          </linearGradient>
+          <linearGradient id="plumeShadow" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0%" stop-color="#6e4b1c" />
+            <stop offset="55%" stop-color="#ab7f39" />
+            <stop offset="100%" stop-color="#d9b66c" />
+          </linearGradient>
+          <linearGradient id="rachisGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6c491c" />
+            <stop offset="28%" stop-color="#d4ad60" />
+            <stop offset="52%" stop-color="#fff0c6" />
+            <stop offset="78%" stop-color="#a67933" />
+            <stop offset="100%" stop-color="#5d3d16" />
+          </linearGradient>
+          <linearGradient id="quillTipGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f5dfb0" />
+            <stop offset="55%" stop-color="#b5863d" />
+            <stop offset="100%" stop-color="#684519" />
+          </linearGradient>
+
+          <!-- Curtain metallic & velvet gradients (shared by View 3 & View 4) -->
+          <linearGradient id="rodGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8b5916" />
+            <stop offset="22%" stop-color="#fff0bc" />
+            <stop offset="46%" stop-color="#d89e34" />
+            <stop offset="76%" stop-color="#7c4b0e" />
+            <stop offset="100%" stop-color="#a8701d" />
+          </linearGradient>
+          <radialGradient id="finialGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff4cb" />
+            <stop offset="38%" stop-color="#e3ad40" />
+            <stop offset="78%" stop-color="#965d10" />
+            <stop offset="100%" stop-color="#5a3406" />
+          </radialGradient>
+          <linearGradient id="pleatGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7c4909" />
+            <stop offset="18%" stop-color="#c38219" />
+            <stop offset="44%" stop-color="#f7d373" />
+            <stop offset="62%" stop-color="#e8ac38" />
+            <stop offset="86%" stop-color="#9e6210" />
+            <stop offset="100%" stop-color="#693b06" />
+          </linearGradient>
+          <linearGradient id="pleatGradDeep" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#613605" />
+            <stop offset="24%" stop-color="#b47514" />
+            <stop offset="50%" stop-color="#ecc055" />
+            <stop offset="78%" stop-color="#8e540b" />
+            <stop offset="100%" stop-color="#532d04" />
+          </linearGradient>
+          <linearGradient id="valanceTopShadow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4e2903" stop-opacity="0.65" />
+            <stop offset="28%" stop-color="#4e2903" stop-opacity="0.18" />
+            <stop offset="76%" stop-color="#fff0b8" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#6c3d07" stop-opacity="0.38" />
+          </linearGradient>
+          <linearGradient id="drapeTopShadow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c2002" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#3c2002" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="drapeBotShadow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5a3305" stop-opacity="0" />
+            <stop offset="100%" stop-color="#5a3305" stop-opacity="0.28" />
+          </linearGradient>
+          <linearGradient id="tasselGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7c4f13" />
+            <stop offset="35%" stop-color="#e5bc64" />
+            <stop offset="55%" stop-color="#fae4a2" />
+            <stop offset="85%" stop-color="#9e6d20" />
+            <stop offset="100%" stop-color="#663e0b" />
+          </linearGradient>
+          <radialGradient id="floorShadowWide" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8c5a18" stop-opacity="0.24" />
+            <stop offset="68%" stop-color="#8c5a18" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#8c5a18" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="stageSpotlight" cx="50%" cy="46%" r="52%">
+            <stop offset="0%" stop-color="#fffdf8" />
+            <stop offset="58%" stop-color="#faf5e8" />
+            <stop offset="100%" stop-color="#efe3c6" />
+          </radialGradient>
+          <linearGradient id="sparkleGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff1b8" />
+            <stop offset="55%" stop-color="#d4af37" />
+            <stop offset="100%" stop-color="#9a7b1c" />
+          </linearGradient>
+
+          <filter id="featherShadow" x="-12%" y="-10%" width="124%" height="120%">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#8b6226" flood-opacity="0.14" />
+          </filter>
+
+          <!-- Growth clip paths (animated via requestAnimationFrame for cross-browser smoothness) -->
+          <clipPath id="v1RiseClip">
+            <rect id="v1-rise-rect" x="0" y="675" width="1200" height="0" />
+          </clipPath>
+          <clipPath id="v2GrowClip">
+            <rect id="v2-grow-rect" x="0" y="0" width="0" height="675" />
+          </clipPath>
+
+          <!-- Interior clip keeping curtains crisp beneath the valance/rod -->
+          <clipPath id="curtainClip">
+            <rect x="256" y="148" width="688" height="500" />
+          </clipPath>
+        </defs>
+
+        <!-- Ambient golden sparkles & floating motes -->
+        <g fill="url(#sparkleGold)">
+          <path class="sparkle s1" d="M278 190 Q280 202 292 204 Q280 206 278 218 Q276 206 264 204 Q276 202 278 190 Z" />
+          <path class="sparkle s2" d="M926 176 Q928 190 942 192 Q928 194 926 208 Q924 194 910 192 Q924 190 926 176 Z" />
+          <path class="sparkle s3" d="M258 470 Q259.5 480 270 481.5 Q259.5 483 258 493 Q256.5 483 246 481.5 Q256.5 480 258 470 Z" />
+          <path class="sparkle s4" d="M944 468 Q946 480 958 482 Q946 484 944 496 Q942 484 930 482 Q942 480 944 468 Z" />
+          <path class="sparkle s5" d="M600 94 Q601.5 103 610 104.5 Q601.5 106 600 115 Q598.5 106 590 104.5 Q598.5 103 600 94 Z" />
+          <path class="sparkle s6" d="M600 572 Q601.5 581 610 582.5 Q601.5 584 600 593 Q598.5 584 590 582.5 Q598.5 581 600 572 Z" />
+        </g>
+
+        <g fill="#d4af37">
+          <circle class="mote m1" cx="290" cy="340" r="3" opacity="0.55" />
+          <circle class="mote m2" cx="912" cy="316" r="3.5" opacity="0.5" />
+          <circle class="mote m3" cx="242" cy="296" r="2.4" opacity="0.45" />
+          <circle class="mote m1" cx="956" cy="378" r="2.6" opacity="0.5" />
+        </g>
+
+        <!-- ================= BEAT 1: VIEW 1 — LEFT & RIGHT VERTICAL GOLD FEATHERS ================= -->
+        <g clip-path="url(#v1RiseClip)" filter="url(#featherShadow)">
+          <g class="v1-sway-l">
+            <g transform="translate(-45, 0)">
+              <g id="v1-feather-left"></g>
+            </g>
+          </g>
+          <g class="v1-sway-r">
+            <g transform="translate(1245, 0) scale(-1, 1)">
+              <g id="v1-feather-right"></g>
+            </g>
+          </g>
+        </g>
+
+        <!-- ================= BEAT 2: VIEW 2 — TOP & BOTTOM HORIZONTAL GOLD FEATHERS ================= -->
+        <g clip-path="url(#v2GrowClip)" filter="url(#featherShadow)">
+          <g class="v2-sway-t">
+            <g transform="translate(895, -44) scale(0.90, 0.64) rotate(90)">
+              <g id="v2-feather-top"></g>
+            </g>
+          </g>
+          <g class="v2-sway-b">
+            <g transform="translate(0, 675) scale(1, -1)">
+              <g transform="translate(895, -44) scale(0.90, 0.64) rotate(90)">
+                <g id="v2-feather-bottom"></g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- ================= BEATS 3 & 4: CURTAIN STAGE (VIEW 4 CLOSED -> VIEW 3 OPEN + LOGO) ================= -->
+        <g id="curtain-stage">
+          <g transform="translate(120, 106) scale(0.80, 0.71)">
+            <!-- Soft ivory royal backdrop inside the stage behind the parting curtains -->
+            <rect x="266" y="152" width="668" height="464" fill="url(#stageSpotlight)" />
+
+            <!-- Soft ground contact shadow beneath curtain stage -->
+            <ellipse cx="600" cy="618" rx="368" ry="15" fill="url(#floorShadowWide)" />
+
+            <!-- Centered INLINE RL Shield & Royal Gold Feather Crest (matching uploaded logo!) -->
+            <g id="royal-logo-reveal">
+              <g transform="translate(412, 210) scale(1.25)">
+                <!-- Matching procedural royal gold feathers cradling the shield -->
+                <g class="logo-feather-l">
+                  <g transform="translate(138, 256) rotate(-29) scale(0.34) translate(-268, -638)">
+                    <g id="logo-crest-feather-l"></g>
+                  </g>
+                </g>
+                <g class="logo-feather-r">
+                  <g transform="translate(300, 0) scale(-1, 1)">
+                    <g transform="translate(138, 256) rotate(-29) scale(0.34) translate(-268, -638)">
+                      <g id="logo-crest-feather-r"></g>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Shield navy fill + animated gold draw-in stroke -->
+                <path
+                  class="logo-shield-fill"
+                  d="M150 14 235 45v70c0 55-35 92-85 111-50-19-85-56-85-111V45l85-31Z"
+                  fill="#0B1D51"
+                />
+                <path
+                  class="logo-shield-draw"
+                  d="M150 14 235 45v70c0 55-35 92-85 111-50-19-85-56-85-111V45l85-31Z"
+                  fill="none" stroke="#D4AF37" stroke-width="5.5" stroke-linejoin="round"
+                />
+
+                <!-- Inner shield details matching exact uploaded emblem -->
+                <g class="logo-inner-details">
+                  <path d="M150 31 220 56v59c0 43-26 73-70 91-44-18-70-48-70-91V56l70-25Z" fill="none" stroke="#D4AF37" stroke-opacity=".62" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M150 55v24m-12-12h24" fill="none" stroke="#D4AF37" stroke-width="5.2" stroke-linecap="round" />
+                  <text x="150" y="160" text-anchor="middle" fill="#FAF8F5" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="500" letter-spacing="-3">RL</text>
+                  <path d="M112 179h76" stroke="#D4AF37" stroke-width="2" />
+                  <path d="M137 192c4 7 8 10 13 13 5-3 9-6 13-13" fill="none" stroke="#FAF8F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Curtain drapes container -->
+            <g clip-path="url(#curtainClip)">
+              <!-- VIEW 3: Drawn, tied-back royal gold velvet drapes (revealed when opening) -->
+              <g id="v3-left-wrap"><g id="v3-drape-left"></g></g>
+              <g id="v3-right-wrap">
+                <g transform="translate(1200, 0) scale(-1, 1)">
+                  <g id="v3-drape-right"></g>
+                </g>
+              </g>
+
+              <!-- VIEW 4: Full closed velvet drapes (shown FIRST, then part open) -->
+              <g id="v4-left-wrap"><g id="v4-closed-left"></g></g>
+              <g id="v4-right-wrap">
+                <g transform="translate(1200, 0) scale(-1, 1)">
+                  <g id="v4-closed-right"></g>
+                </g>
+              </g>
+              <line id="v4-seam" x1="600" y1="154" x2="600" y2="615" stroke="#472604" stroke-width="2.4" opacity="0.58" />
+            </g>
+
+            <!-- Loosely hanging side tieback cords visible while closed (View 4) -->
+            <g id="v4-cords">
+              <g id="v4-cord-left"></g>
+              <g id="v4-cord-right"></g>
+            </g>
+
+            <!-- Pleated gold valance + braided trim + hanging fringe tassels -->
+            <g id="valance-group"></g>
+
+            <!-- Ornate metallic curtain rod & finials -->
+            <g id="rod-group">
+              <rect x="248" y="62" width="704" height="14" rx="4" fill="url(#rodGrad)" />
+              <line x1="252" y1="65.5" x2="948" y2="65.5" stroke="#fff7d8" stroke-width="1.3" opacity="0.72" />
+              <g transform="translate(248, 69)">
+                <rect x="-4" y="-9" width="6" height="18" rx="2" fill="url(#rodGrad)" />
+                <ellipse cx="-10" cy="0" rx="8" ry="7.5" fill="url(#finialGrad)" />
+                <ellipse cx="-19" cy="0" rx="4.5" ry="4" fill="url(#finialGrad)" />
+                <circle cx="-24" cy="0" r="2.2" fill="url(#finialGrad)" />
+              </g>
+              <g transform="translate(952, 69) scale(-1, 1)">
+                <rect x="-4" y="-9" width="6" height="18" rx="2" fill="url(#rodGrad)" />
+                <ellipse cx="-10" cy="0" rx="8" ry="7.5" fill="url(#finialGrad)" />
+                <ellipse cx="-19" cy="0" rx="4.5" ry="4" fill="url(#finialGrad)" />
+                <circle cx="-24" cy="0" r="2.2" fill="url(#finialGrad)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ================= MAIN PAGE REVEALED AFTER INTRO ================= -->
+  <main id="main-page">
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <p class="eyebrow">24/7 Care &bull; Board Certified</p>
+      <h1 id="hero-heading">Royal Veterinary Clinic</h1>
+      <div class="gold-rule" aria-hidden="true"></div>
+      <p class="subtitle">
+        Combined intro test: View 1 rising gold feathers &rarr; View 2 top &amp; bottom gold feathers &rarr;
+        View 4 closed curtain &rarr; View 3 parted curtain revealing the inline vector crest.
+      </p>
+      <button id="replay-btn" class="replay-btn" type="button">Replay Royal Intro</button>
+    </section>
+  </main>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+      return node;
+    }
+
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    // ================= SHARED PROCEDURAL ROYAL GOLD FEATHER =================
+    const P0 = { x: 268, y: 638 };
+    const P1 = { x: 174, y: 492 };
+    const P2 = { x: 126, y: 248 };
+    const P3 = { x: 226, y: 44  };
+
+    function bezierPoint(t) {
+      const u = 1 - t;
+      const u2 = u * u, u3 = u2 * u;
+      const t2 = t * t, t3 = t2 * t;
+      return {
+        x: u3 * P0.x + 3 * u2 * t * P1.x + 3 * u * t2 * P2.x + t3 * P3.x,
+        y: u3 * P0.y + 3 * u2 * t * P1.y + 3 * u * t2 * P2.y + t3 * P3.y,
+      };
+    }
+
+    function bezierTangent(t) {
+      const u = 1 - t;
+      const dx = 3 * u * u * (P1.x - P0.x) + 6 * u * t * (P2.x - P1.x) + 3 * t * t * (P3.x - P2.x);
+      const dy = 3 * u * u * (P1.y - P0.y) + 6 * u * t * (P2.y - P1.y) + 3 * t * t * (P3.y - P2.y);
+      const len = Math.hypot(dx, dy) || 1;
+      return { x: dx / len, y: dy / len };
+    }
+
+    function outerNormal(t) {
+      const tan = bezierTangent(t);
+      return { x: tan.y, y: -tan.x };
+    }
+
+    function outerWidth(t) {
+      if (t <= 0.16) return 0;
+      return Math.pow(Math.sin(Math.min(1, (t - 0.16) / 0.84) * Math.PI * 0.96), 0.72) * 80;
+    }
+
+    function innerWidth(t) {
+      if (t <= 0.18) return 0;
+      return Math.pow(Math.sin(Math.min(1, (t - 0.18) / 0.82) * Math.PI * 0.97), 0.78) * 58;
+    }
+
+    function buildRoyalGoldFeather(target, seed = 2026) {
+      const rand = createRng(seed);
+      const backOuter = [];
+      const backInner = [];
+      for (let i = 0; i <= 36; i++) {
+        const t = 0.2 + (i / 36) * 0.79;
+        const p = bezierPoint(t);
+        const n = outerNormal(t);
+        const ow = outerWidth(t) * 0.62;
+        const iw = innerWidth(t) * 0.62;
+        backOuter.push(`${(p.x + n.x * ow).toFixed(1)},${(p.y + n.y * ow).toFixed(1)}`);
+        backInner.unshift(`${(p.x - n.x * iw).toFixed(1)},${(p.y - n.y * iw).toFixed(1)}`);
+      }
+      target.appendChild(el("path", { d: `M ${backOuter.join(" L ")} L ${backInner.join(" L ")} Z`, fill: "url(#plumeShadow)", opacity: "0.72" }));
+
+      const outerPlumes = [
+        [0.19, 0.30, 0.88], [0.27, 0.39, 0.96], [0.36, 0.49, 1.03],
+        [0.45, 0.59, 1.06], [0.54, 0.69, 1.02], [0.64, 0.78, 0.97],
+        [0.73, 0.86, 0.91], [0.81, 0.93, 0.82], [0.88, 1.00, 0.72],
+      ];
+      const innerPlumes = [
+        [0.21, 0.33, 0.86], [0.30, 0.43, 0.98], [0.40, 0.53, 1.04],
+        [0.50, 0.63, 1.02], [0.60, 0.73, 0.96], [0.69, 0.82, 0.90],
+        [0.78, 0.91, 0.84], [0.86, 1.00, 0.74],
+      ];
+      const silk = ["#6e4a1c", "#8f6528", "#b3843c", "#cea356", "#e4c47d", "#f5e0ab", "#fff3cf", "#a67933"];
+
+      function addPlumes(segments, isOuter) {
+        const sign = isOuter ? 1 : -1;
+        const wFn = isOuter ? outerWidth : innerWidth;
+        const g = el("g");
+        segments.forEach(([t0, t1, scaleW], idx) => {
+          const pBase = bezierPoint(t0);
+          const pMid = bezierPoint(t0 + (t1 - t0) * 0.48);
+          const pTop = bezierPoint(t1);
+          const tanTop = bezierTangent(t1);
+          const nMid = outerNormal(t0 + (t1 - t0) * 0.48);
+          const nTip = outerNormal(Math.min(0.99, t1 - 0.04));
+          const span = wFn(t0 + (t1 - t0) * 0.55) * scaleW;
+          const isTip = t1 >= 0.99;
+          const lift = isTip ? 6 : 22 + (1 - t0) * 18;
+          const tipX = isTip ? P3.x + sign * nTip.x * 4 : pTop.x + sign * nTip.x * (span * 0.88) + tanTop.x * lift;
+          const tipY = isTip ? P3.y + sign * nTip.y * 2 : pTop.y + sign * nTip.y * (span * 0.88) + tanTop.y * lift;
+
+          g.appendChild(
+            el("path", {
+              d: `M ${pBase.x.toFixed(1)} ${pBase.y.toFixed(1)} Q ${(pMid.x + sign * nMid.x * span * 0.98).toFixed(1)} ${(pMid.y + sign * nMid.y * span * 0.98).toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)} Q ${(pTop.x + sign * nTip.x * span * 0.34).toFixed(1)} ${(pTop.y + sign * nTip.y * span * 0.34).toFixed(1)} ${pTop.x.toFixed(1)} ${pTop.y.toFixed(1)} Z`,
+              fill: idx % 2 === 0 ? "url(#plumeGoldA)" : "url(#plumeGoldB)",
+              opacity: isOuter ? "0.96" : "0.94",
+            })
+          );
+
+          const count = isTip ? 16 : 20;
+          for (let b = 0; b < count; b++) {
+            const f = b / (count - 1);
+            const tb = t0 + (t1 - t0) * (0.04 + f * 0.9);
+            const bp = bezierPoint(tb);
+            const bn = outerNormal(tb);
+            const bt = bezierTangent(tb);
+            const lenScale = Math.pow(Math.sin(f * Math.PI * 0.92 + 0.14), 0.72);
+            const blen = Math.max(8, span * (0.45 + 0.56 * lenScale) * (isTip ? (1 - f * 0.52) : 1));
+            const bLift = 8 + (1 - f) * 14 + (isTip ? 4 : 10);
+            let ci = Math.floor(rand() * silk.length);
+            if (f > 0.3 && f < 0.72 && rand() > 0.35) ci = 4 + Math.floor(rand() * 3);
+            else if (f < 0.18 && rand() > 0.3) ci = Math.floor(rand() * 3);
+            g.appendChild(
+              el("path", {
+                d: `M ${bp.x.toFixed(1)} ${bp.y.toFixed(1)} Q ${(bp.x + sign * bn.x * blen * 0.58 + bt.x * bLift * 0.18).toFixed(1)} ${(bp.y + sign * bn.y * blen * 0.58 + bt.y * bLift * 0.18).toFixed(1)} ${(bp.x + sign * bn.x * blen + bt.x * bLift * 0.92).toFixed(1)} ${(bp.y + sign * bn.y * blen + bt.y * bLift * 0.92).toFixed(1)}`,
+                fill: "none",
+                stroke: silk[ci],
+                "stroke-width": (0.65 + rand() * 0.9).toFixed(2),
+                "stroke-linecap": "round",
+                opacity: (0.42 + rand() * 0.48).toFixed(2),
+              })
+            );
+          }
+        });
+        return g;
+      }
+
+      target.appendChild(addPlumes(outerPlumes, true));
+      target.appendChild(addPlumes(innerPlumes, false));
+
+      for (let i = 0; i < 38; i++) {
+        const sign = i % 2 === 0 ? 1 : -1;
+        const t = 0.11 + rand() * 0.14;
+        const bp = bezierPoint(t);
+        const bn = outerNormal(t);
+        const bt = bezierTangent(t);
+        const len = 14 + rand() * 36;
+        const droop = (rand() - 0.38) * 18;
+        const curl = (rand() - 0.5) * 20;
+        target.appendChild(
+          el("path", {
+            d: `M ${bp.x.toFixed(1)} ${bp.y.toFixed(1)} Q ${(bp.x + sign * bn.x * len * 0.52 + bt.x * (droop * 0.4 + curl)).toFixed(1)} ${(bp.y + sign * bn.y * len * 0.52 + bt.y * (droop * 0.4 + curl * 0.5)).toFixed(1)} ${(bp.x + sign * bn.x * len + bt.x * droop).toFixed(1)} ${(bp.y + sign * bn.y * len + bt.y * droop).toFixed(1)}`,
+            fill: "none",
+            stroke: rand() > 0.4 ? "#cfa85c" : "#8f6528",
+            "stroke-width": (0.55 + rand() * 0.85).toFixed(2),
+            "stroke-linecap": "round",
+            opacity: (0.36 + rand() * 0.45).toFixed(2),
+          })
+        );
+      }
+
+      const leftEdge = [], rightEdge = [], ridge = [];
+      for (let i = 0; i <= 40; i++) {
+        const t = i / 40;
+        const p = bezierPoint(t);
+        const n = outerNormal(t);
+        const hw = t < 0.03 ? 2.4 + t * 80 : 4.9 * Math.pow(1 - t * 0.88, 1.32);
+        leftEdge.push(`${(p.x + n.x * hw).toFixed(2)},${(p.y + n.y * hw).toFixed(2)}`);
+        rightEdge.unshift(`${(p.x - n.x * hw).toFixed(2)},${(p.y - n.y * hw).toFixed(2)}`);
+        ridge.push(`${(p.x + n.x * hw * 0.24).toFixed(2)},${(p.y + n.y * hw * 0.24).toFixed(2)}`);
+      }
+      target.appendChild(el("path", { d: `M ${P0.x + 1.5} ${P0.y + 1} C ${P1.x + 2} ${P1.y} ${P2.x + 2} ${P2.y} ${P3.x + 1} ${P3.y}`, fill: "none", stroke: "#5c3c16", "stroke-width": "3.2", "stroke-linecap": "round", opacity: "0.35" }));
+      target.appendChild(el("path", { d: `M ${leftEdge.join(" L ")} L ${rightEdge.join(" L ")} Z`, fill: "url(#rachisGrad)" }));
+      target.appendChild(el("path", { d: `M ${ridge.join(" L ")}`, fill: "none", stroke: "#fff7dc", "stroke-width": "1.2", "stroke-linecap": "round", opacity: "0.82" }));
+      target.appendChild(el("ellipse", { cx: (P0.x - 1).toFixed(1), cy: (P0.y - 4).toFixed(1), rx: "2.2", ry: "5.2", fill: "url(#quillTipGrad)", transform: `rotate(-30 ${(P0.x - 1).toFixed(1)} ${(P0.y - 4).toFixed(1)})` }));
+    }
+
+    // ================= SHARED CURTAIN BUILDERS (VIEW 3 & VIEW 4) =================
+    function makeMiniTassel(x, y, scale = 1) {
+      const g = el("g", { transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})` });
+      g.appendChild(el("line", { x1: 0, y1: -1, x2: 0, y2: 3, stroke: "#8c5c19", "stroke-width": 1.3 }));
+      g.appendChild(el("ellipse", { cx: 0, cy: 4, rx: 2.8, ry: 2, fill: "#d49f3a" }));
+      g.appendChild(el("path", { d: "M -2.2 5.2 L -4.8 14 Q 0 15.8 4.8 14 L 2.2 5.2 Z", fill: "url(#tasselGrad)" }));
+      for (let i = -2; i <= 2; i++) {
+        g.appendChild(el("line", { x1: (i * 0.8).toFixed(1), y1: "6", x2: (i * 1.8).toFixed(1), y2: "14.2", stroke: i % 2 === 0 ? "#6f430b" : "#f7dc92", "stroke-width": "0.55", opacity: "0.72" }));
+      }
+      return g;
+    }
+
+    function buildValance() {
+      const g = document.getElementById("valance-group");
+      const xStart = 258, xEnd = 942, topY = 76, pleats = 16;
+      const pw = (xEnd - xStart) / pleats;
+      const trimPts = [];
+
+      for (let i = 0; i < pleats; i++) {
+        const x0 = xStart + i * pw, x1 = x0 + pw, xm = x0 + pw * 0.5;
+        const dip = i % 2 === 0 ? 158 + (i === 0 || i === pleats - 2 ? 2 : 0) : 166;
+        const flare = i === 0 ? -4 : i === pleats - 1 ? 4 : 0;
+        const d = `M ${x0.toFixed(1)} ${topY} L ${x1.toFixed(1)} ${topY} Q ${(x1 + flare * 0.7).toFixed(1)} ${(topY + 46).toFixed(1)} ${(x1 + flare).toFixed(1)} ${(dip - 4).toFixed(1)} Q ${xm.toFixed(1)} ${(dip + 11).toFixed(1)} ${(x0 + flare * 0.5).toFixed(1)} ${(dip - 4).toFixed(1)} Z`;
+        g.appendChild(el("path", { d, fill: i % 2 === 0 ? "url(#pleatGrad)" : "url(#pleatGradDeep)" }));
+        g.appendChild(el("path", { d, fill: "url(#valanceTopShadow)" }));
+        trimPts.push({ x0: x0 + flare * 0.5, xm, x1: x1 + flare, dip });
+      }
+
+      let trim = `M ${trimPts[0].x0.toFixed(1)} ${(trimPts[0].dip - 5).toFixed(1)}`;
+      for (const p of trimPts) trim += ` Q ${p.xm.toFixed(1)} ${(p.dip + 10).toFixed(1)} ${p.x1.toFixed(1)} ${(p.dip - 5).toFixed(1)}`;
+      g.appendChild(el("path", { d: trim, fill: "none", stroke: "#6f4109", "stroke-width": "5", "stroke-linecap": "round", opacity: "0.75" }));
+      g.appendChild(el("path", { d: trim, fill: "none", stroke: "#f3cf76", "stroke-width": "2.6", "stroke-dasharray": "4 2.5", "stroke-linecap": "round" }));
+
+      for (let i = 0; i < trimPts.length; i++) {
+        const p = trimPts[i];
+        g.appendChild(makeMiniTassel(p.x0 + 6, p.dip - 3, 0.92));
+        g.appendChild(makeMiniTassel(p.xm, p.dip + 2, 1.0));
+        if (i === trimPts.length - 1) g.appendChild(makeMiniTassel(p.x1 - 5, p.dip - 3, 0.92));
+      }
+    }
+
+    function buildClosedPanel(target) {
+      const xStart = 266, xEnd = 600, topY = 152, pleats = 8;
+      const pw = (xEnd - xStart) / pleats;
+      target.appendChild(el("rect", { x: xStart, y: topY, width: xEnd - xStart, height: 462, fill: "#7a4708" }));
+      for (let i = 0; i < pleats; i++) {
+        const x0 = xStart + i * pw, x1 = x0 + pw, xm = x0 + pw * 0.5;
+        const hemY = i % 2 === 0 ? 608 : 614;
+        const sw = i % 2 === 0 ? 1.5 : -1.5;
+        const d = `M ${x0.toFixed(1)} ${topY} L ${x1.toFixed(1)} ${topY} C ${(x1 + sw).toFixed(1)} 320, ${(x1 - sw).toFixed(1)} 470, ${x1.toFixed(1)} ${(hemY - 3).toFixed(1)} Q ${xm.toFixed(1)} ${(hemY + 7).toFixed(1)} ${x0.toFixed(1)} ${(hemY - 3).toFixed(1)} C ${(x0 - sw).toFixed(1)} 470, ${(x0 + sw).toFixed(1)} 320, ${x0.toFixed(1)} ${topY} Z`;
+        target.appendChild(el("path", { d, fill: i % 2 === 0 ? "url(#pleatGrad)" : "url(#pleatGradDeep)" }));
+        target.appendChild(el("line", { x1: (xm - 2).toFixed(1), y1: "172", x2: (xm - 2).toFixed(1), y2: (hemY - 10).toFixed(1), stroke: "#ffecad", "stroke-width": i % 2 === 0 ? "2.6" : "1.8", opacity: "0.24" }));
+      }
+      target.appendChild(el("rect", { x: xStart, y: topY, width: xEnd - xStart, height: 74, fill: "url(#drapeTopShadow)" }));
+      target.appendChild(el("rect", { x: xStart, y: 556, width: xEnd - xStart, height: 60, fill: "url(#drapeBotShadow)" }));
+    }
+
+    function buildSideCord(target, knobX, dir) {
+      const g = el("g", { transform: `translate(${knobX}, 392)` });
+      const loop = `M 0 2 C ${dir * 8} 26 ${dir * 8} 58 0 70 C ${-dir * 6} 58 ${-dir * 6} 26 0 2`;
+      g.appendChild(el("path", { d: loop, fill: "none", stroke: "#8f5c13", "stroke-width": "5.5", "stroke-linecap": "round" }));
+      g.appendChild(el("path", { d: loop, fill: "none", stroke: "#f6d880", "stroke-width": "3.1", "stroke-dasharray": "4 3.5", "stroke-linecap": "round" }));
+      g.appendChild(el("circle", { cx: "0", cy: "0", r: "6.5", fill: "url(#finialGrad)" }));
+      g.appendChild(el("ellipse", { cx: "0", cy: "71", rx: "7", ry: "5.5", fill: "url(#finialGrad)" }));
+      g.appendChild(el("rect", { x: "-6", y: "76", width: "12", height: "5", rx: "2", fill: "#b87e1d" }));
+      g.appendChild(el("path", { d: "M -6 80.5 L -12 118 Q 0 124 12 118 L 6 80.5 Z", fill: "url(#tasselGrad)" }));
+      for (let i = -5; i <= 5; i++) {
+        g.appendChild(el("line", { x1: (i * 1.05).toFixed(1), y1: "82", x2: (i * 2.05).toFixed(1), y2: "119", stroke: i % 2 === 0 ? "#6d4009" : "#fae39c", "stroke-width": "0.8", opacity: "0.68" }));
+      }
+      target.appendChild(g);
+    }
+
+    function buildOpenDrape(target) {
+      const folds = [
+        [266, 304, 270, 286, 266, 294, 608],
+        [296, 336, 282, 298, 286, 314, 614],
+        [328, 372, 294, 310, 306, 334, 616],
+        [364, 412, 306, 322, 326, 354, 610],
+        [402, 452, 316, 332, 344, 372, 598],
+        [442, 488, 326, 342, 358, 386, 582],
+      ];
+      target.appendChild(el("path", { d: "M 266 154 L 488 154 C 464 264 416 358 342 426 C 368 486 382 544 386 582 Q 326 626 266 608 C 268 538 274 474 270 422 C 266 330 264 238 266 154 Z", fill: "#7c4808" }));
+      folds.forEach(([tx0, tx1, wx0, wx1, bx0, bx1, by], idx) => {
+        const wy = 426 + idx * 1.5;
+        const c1y = 262 + idx * 8, c2y = 358 + idx * 5;
+        const d = `M ${tx0} 154 L ${tx1} 154 C ${tx1 - (tx1 - wx1) * 0.28} ${c1y}, ${wx1 + (tx1 - wx1) * 0.36} ${c2y}, ${wx1} ${wy} C ${wx1 + (bx1 - wx1) * 0.4} 486, ${bx1 + 4} 548, ${bx1} ${by} Q ${((bx0 + bx1) / 2).toFixed(1)} ${(by + 11).toFixed(1)} ${bx0} ${(by + 2).toFixed(1)} C ${bx0 - 2} 548, ${wx0 + (bx0 - wx0) * 0.35} 486, ${wx0} ${wy} C ${wx0 + (tx0 - wx0) * 0.34} ${c2y}, ${tx0 - (tx0 - wx0) * 0.26} ${c1y}, ${tx0} 154 Z`;
+        target.appendChild(el("path", { d, fill: idx % 2 === 0 ? "url(#pleatGrad)" : "url(#pleatGradDeep)" }));
+      });
+      target.appendChild(el("path", { d: "M 264 150 L 490 150 L 468 228 L 264 218 Z", fill: "url(#drapeTopShadow)" }));
+
+      const rope = "M 262 394 Q 294 422 344 436";
+      target.appendChild(el("path", { d: rope, fill: "none", stroke: "#8f5c13", "stroke-width": "7.5", "stroke-linecap": "round" }));
+      target.appendChild(el("path", { d: rope, fill: "none", stroke: "#f6d880", "stroke-width": "4.6", "stroke-dasharray": "5 4", "stroke-linecap": "round" }));
+      target.appendChild(el("ellipse", { cx: "342", cy: "438", rx: "6", ry: "10", fill: "none", stroke: "#b87f20", "stroke-width": "4" }));
+
+      const t = el("g", { transform: "translate(342, 446)" });
+      t.appendChild(el("path", { d: "M -2 -8 Q -3 12 -1 28 M 2 -8 Q 4 12 2 28", fill: "none", stroke: "#a36c17", "stroke-width": "3", "stroke-linecap": "round" }));
+      t.appendChild(el("ellipse", { cx: "0", cy: "31", rx: "7.5", ry: "6", fill: "url(#finialGrad)" }));
+      t.appendChild(el("rect", { x: "-6.5", y: "36", width: "13", height: "5", rx: "2", fill: "#b87e1d" }));
+      t.appendChild(el("path", { d: "M -6.5 40.5 L -12.5 82 Q 0 88 12.5 82 L 6.5 40.5 Z", fill: "url(#tasselGrad)" }));
+      for (let i = -5; i <= 5; i++) {
+        t.appendChild(el("line", { x1: (i * 1.1).toFixed(1), y1: "42", x2: (i * 2.15).toFixed(1), y2: "83", stroke: i % 2 === 0 ? "#6d4009" : "#fae39c", "stroke-width": "0.8", opacity: "0.68" }));
+      }
+      target.appendChild(t);
+    }
+
+    // Build all 4 views once
+    buildRoyalGoldFeather(document.getElementById("v1-feather-left"), 2026);
+    buildRoyalGoldFeather(document.getElementById("v1-feather-right"), 2026);
+    buildRoyalGoldFeather(document.getElementById("v2-feather-top"), 2026);
+    buildRoyalGoldFeather(document.getElementById("v2-feather-bottom"), 2026);
+    buildRoyalGoldFeather(document.getElementById("logo-crest-feather-l"), 2026);
+    buildRoyalGoldFeather(document.getElementById("logo-crest-feather-r"), 2026);
+
+    buildValance();
+    buildClosedPanel(document.getElementById("v4-closed-left"));
+    buildClosedPanel(document.getElementById("v4-closed-right"));
+    buildSideCord(document.getElementById("v4-cord-left"), 261, -1);
+    buildSideCord(document.getElementById("v4-cord-right"), 939, 1);
+    buildOpenDrape(document.getElementById("v3-drape-left"));
+    buildOpenDrape(document.getElementById("v3-drape-right"));
+
+    // ================= CHOREOGRAPHED SEQUENTIAL TIMELINE =================
+    const intro = document.getElementById("intro");
+    const mainPage = document.getElementById("main-page");
+    const skipBtn = document.getElementById("skip-btn");
+    const replayBtn = document.getElementById("replay-btn");
+    const v1Rect = document.getElementById("v1-rise-rect");
+    const v2Rect = document.getElementById("v2-grow-rect");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let timers = [];
+    let rafs = [];
+
+    function clearAll() {
+      timers.forEach((id) => clearTimeout(id));
+      rafs.forEach((id) => cancelAnimationFrame(id));
+      timers = [];
+      rafs = [];
+    }
+
+    function animateClip(rect, axis, duration, onComplete) {
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const e = 1 - Math.pow(1 - t, 3);
+        if (axis === "rise") {
+          const h = e * 675;
+          rect.setAttribute("y", (675 - h).toFixed(1));
+          rect.setAttribute("height", h.toFixed(1));
+        } else {
+          rect.setAttribute("x", "0");
+          rect.setAttribute("width", (e * 1200).toFixed(1));
+        }
+        if (t < 1) {
+          rafs.push(requestAnimationFrame(step));
+        } else if (onComplete) {
+          onComplete();
+        }
+      }
+      rafs.push(requestAnimationFrame(step));
+    }
+
+    function finishIntro() {
+      clearAll();
+      intro.classList.add("done");
+      document.body.classList.remove("locked");
+      document.body.classList.add("revealed");
+      mainPage.inert = false;
+    }
+
+    function runSequence() {
+      clearAll();
+      document.body.classList.add("locked");
+      document.body.classList.remove("revealed");
+      mainPage.inert = true;
+
+      intro.classList.remove("done", "show-curtain", "open-curtain", "reveal-logo");
+      v1Rect.setAttribute("y", "675");
+      v1Rect.setAttribute("height", "0");
+      v2Rect.setAttribute("x", "0");
+      v2Rect.setAttribute("width", "0");
+      void intro.offsetWidth;
+
+      if (reduced) {
+        timers.push(setTimeout(finishIntro, 250));
+        return;
+      }
+
+      // Beat 1 (0.0s -> 0.90s): View 1 — Left & right vertical gold feathers rise bottom -> top
+      animateClip(v1Rect, "rise", 900);
+
+      // Beat 2 (0.45s -> 1.35s): View 2 — Top & bottom horizontal gold feathers sweep left -> right
+      timers.push(setTimeout(() => {
+        animateClip(v2Rect, "grow", 900);
+      }, 450));
+
+      // Beat 3 (1.00s -> 1.85s): View 4 — Closed royal gold curtain glides smoothly into the center frame
+      timers.push(setTimeout(() => {
+        intro.classList.add("show-curtain");
+      }, 1000));
+
+      // Beat 4 (1.75s -> 2.75s): View 4 -> View 3 — Curtain parts open & inline RL crest reveals
+      timers.push(setTimeout(() => {
+        intro.classList.add("open-curtain");
+        intro.classList.add("reveal-logo");
+      }, 1750));
+
+      // Beat 5 (3.30s -> 3.85s): Smooth fade-out into the main page (~3.85s total)
+      timers.push(setTimeout(finishIntro, 3300));
+    }
+
+    skipBtn.addEventListener("click", finishIntro);
+    replayBtn.addEventListener("click", runSequence);
+
+    runSequence();
+  </script>
+</body>
+</html>

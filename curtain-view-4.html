@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View 4 — Closed Royal Gold Curtain (2D Code)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --gold: #c99228;
+      --gold-dark: #85520e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, 1440px);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg#view4-scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Subtle hanging cord sway */
+    .tassel-sway-left {
+      transform-box: view-box;
+      transform-origin: 261px 392px;
+      animation: tasselSwingL 6s ease-in-out infinite;
+    }
+
+    .tassel-sway-right {
+      transform-box: view-box;
+      transform-origin: 939px 392px;
+      animation: tasselSwingR 6.4s ease-in-out infinite;
+    }
+
+    @keyframes tasselSwingL {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(1.1deg); }
+    }
+
+    @keyframes tasselSwingR {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-1.1deg); }
+    }
+
+    /* Closed -> Open slide preview */
+    #closed-left-wrap,
+    #closed-right-wrap {
+      transform-box: view-box;
+      transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(0);
+    }
+
+    .stage.opened #closed-left-wrap {
+      transform: translateX(-275px);
+    }
+
+    .stage.opened #closed-right-wrap {
+      transform: translateX(275px);
+    }
+
+    #center-seam {
+      transition: opacity 0.25s ease;
+    }
+
+    .stage.opened #center-seam {
+      opacity: 0;
+    }
+
+    .preview-bar {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(201, 146, 40, 0.45);
+      box-shadow: 0 8px 26px rgba(133, 82, 14, 0.14);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .btn {
+      padding: 0.46rem 1.05rem;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f0c965, #c4871e);
+      color: #2b1804;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--gold-dark);
+      outline-offset: 2px;
+    }
+
+    .view-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      padding-inline: 0.45rem;
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tassel-sway-left,
+      .tassel-sway-right {
+        animation: none !important;
+      }
+      #closed-left-wrap,
+      #closed-right-wrap,
+      #center-seam {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" class="stage">
+    <svg
+      id="view4-scene"
+      viewBox="0 0 1200 675"
+      width="1200"
+      height="675"
+      role="img"
+      aria-label="Closed royal golden velvet stage curtain with pleated valance, fringe tassels, side tieback cords hanging loosely, and sculpted finials"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <!-- Identical metallic & velvet palette to View 3 -->
+        <linearGradient id="rodGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8b5916" />
+          <stop offset="22%" stop-color="#fff0bc" />
+          <stop offset="46%" stop-color="#d89e34" />
+          <stop offset="76%" stop-color="#7c4b0e" />
+          <stop offset="100%" stop-color="#a8701d" />
+        </linearGradient>
+
+        <radialGradient id="finialGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff4cb" />
+          <stop offset="38%" stop-color="#e3ad40" />
+          <stop offset="78%" stop-color="#965d10" />
+          <stop offset="100%" stop-color="#5a3406" />
+        </radialGradient>
+
+        <linearGradient id="pleatGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7c4909" />
+          <stop offset="18%" stop-color="#c38219" />
+          <stop offset="44%" stop-color="#f7d373" />
+          <stop offset="62%" stop-color="#e8ac38" />
+          <stop offset="86%" stop-color="#9e6210" />
+          <stop offset="100%" stop-color="#693b06" />
+        </linearGradient>
+
+        <linearGradient id="pleatGradDeep" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#613605" />
+          <stop offset="24%" stop-color="#b47514" />
+          <stop offset="50%" stop-color="#ecc055" />
+          <stop offset="78%" stop-color="#8e540b" />
+          <stop offset="100%" stop-color="#532d04" />
+        </linearGradient>
+
+        <linearGradient id="valanceTopShadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4e2903" stop-opacity="0.65" />
+          <stop offset="28%" stop-color="#4e2903" stop-opacity="0.18" />
+          <stop offset="76%" stop-color="#fff0b8" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#6c3d07" stop-opacity="0.38" />
+        </linearGradient>
+
+        <linearGradient id="drapeTopShadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3c2002" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#3c2002" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="drapeBotShadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5a3305" stop-opacity="0" />
+          <stop offset="100%" stop-color="#5a3305" stop-opacity="0.28" />
+        </linearGradient>
+
+        <linearGradient id="tasselGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7c4f13" />
+          <stop offset="35%" stop-color="#e5bc64" />
+          <stop offset="55%" stop-color="#fae4a2" />
+          <stop offset="85%" stop-color="#9e6d20" />
+          <stop offset="100%" stop-color="#663e0b" />
+        </linearGradient>
+
+        <radialGradient id="floorShadowWide" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8c5a18" stop-opacity="0.28" />
+          <stop offset="68%" stop-color="#8c5a18" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#8c5a18" stop-opacity="0" />
+        </radialGradient>
+
+        <clipPath id="curtainClip">
+          <rect x="262" y="148" width="676" height="500" />
+        </clipPath>
+      </defs>
+
+      <!-- Soft continuous ground shadow beneath closed curtain -->
+      <ellipse cx="600" cy="616" rx="368" ry="15" fill="url(#floorShadowWide)" />
+
+      <!-- ================= FULL CLOSED VELVET CURTAIN PANELS ================= -->
+      <g clip-path="url(#curtainClip)">
+        <g id="closed-left-wrap">
+          <g id="closed-left"></g>
+        </g>
+
+        <g id="closed-right-wrap">
+          <g transform="translate(1200, 0) scale(-1, 1)">
+            <g id="closed-right"></g>
+          </g>
+        </g>
+
+        <!-- Crisp subtle meeting seam down the center (x=600) -->
+        <line id="center-seam" x1="600" y1="154" x2="600" y2="615" stroke="#472604" stroke-width="2.4" opacity="0.55" />
+      </g>
+
+      <!-- ================= SIDE TIEBACK CORDS & TASSELS (hanging loosely) ================= -->
+      <g id="side-cord-left" class="tassel-sway-left"></g>
+      <g id="side-cord-right" class="tassel-sway-right"></g>
+
+      <!-- ================= PLEATED TOP VALANCE & FRINGE ================= -->
+      <g id="valance-group"></g>
+
+      <!-- ================= METALLIC CURTAIN ROD & FINIALS ================= -->
+      <g id="rod-group">
+        <rect x="248" y="62" width="704" height="14" rx="4" fill="url(#rodGrad)" />
+        <line x1="252" y1="65.5" x2="948" y2="65.5" stroke="#fff7d8" stroke-width="1.3" opacity="0.72" />
+
+        <g transform="translate(248, 69)">
+          <rect x="-4" y="-9" width="6" height="18" rx="2" fill="url(#rodGrad)" />
+          <ellipse cx="-10" cy="0" rx="8" ry="7.5" fill="url(#finialGrad)" />
+          <ellipse cx="-19" cy="0" rx="4.5" ry="4" fill="url(#finialGrad)" />
+          <circle cx="-24" cy="0" r="2.2" fill="url(#finialGrad)" />
+        </g>
+
+        <g transform="translate(952, 69) scale(-1, 1)">
+          <rect x="-4" y="-9" width="6" height="18" rx="2" fill="url(#rodGrad)" />
+          <ellipse cx="-10" cy="0" rx="8" ry="7.5" fill="url(#finialGrad)" />
+          <ellipse cx="-19" cy="0" rx="4.5" ry="4" fill="url(#finialGrad)" />
+          <circle cx="-24" cy="0" r="2.2" fill="url(#finialGrad)" />
+        </g>
+      </g>
+    </svg>
+  </main>
+
+  <div class="preview-bar" role="region" aria-label="View 4 controls">
+    <span class="view-tag">View 4 &bull; 2D Code</span>
+    <button id="toggle-open" class="btn" type="button">Preview Open</button>
+  </div>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+      return node;
+    }
+
+    function makeMiniTassel(x, y, scale = 1) {
+      const g = el("g", {
+        transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})`,
+      });
+      g.appendChild(el("line", { x1: 0, y1: -1, x2: 0, y2: 3, stroke: "#8c5c19", "stroke-width": 1.3 }));
+      g.appendChild(el("ellipse", { cx: 0, cy: 4, rx: 2.8, ry: 2, fill: "#d49f3a" }));
+      g.appendChild(
+        el("path", {
+          d: "M -2.2 5.2 L -4.8 14 Q 0 15.8 4.8 14 L 2.2 5.2 Z",
+          fill: "url(#tasselGrad)",
+        })
+      );
+      for (let i = -2; i <= 2; i++) {
+        g.appendChild(
+          el("line", {
+            x1: (i * 0.8).toFixed(1),
+            y1: "6",
+            x2: (i * 1.8).toFixed(1),
+            y2: "14.2",
+            stroke: i % 2 === 0 ? "#6f430b" : "#f7dc92",
+            "stroke-width": "0.55",
+            opacity: "0.72",
+          })
+        );
+      }
+      return g;
+    }
+
+    // Identical 16-pleat scalloped valance from View 3
+    function buildValance() {
+      const g = document.getElementById("valance-group");
+      const xStart = 258;
+      const xEnd = 942;
+      const topY = 76;
+      const pleats = 16;
+      const pw = (xEnd - xStart) / pleats;
+      const trimPts = [];
+
+      for (let i = 0; i < pleats; i++) {
+        const x0 = xStart + i * pw;
+        const x1 = x0 + pw;
+        const xm = x0 + pw * 0.5;
+        const dip = i % 2 === 0 ? 158 + (i === 0 || i === pleats - 2 ? 2 : 0) : 166;
+        const flareOut = i === 0 ? -4 : i === pleats - 1 ? 4 : 0;
+
+        const d = [
+          `M ${x0.toFixed(1)} ${topY}`,
+          `L ${x1.toFixed(1)} ${topY}`,
+          `Q ${(x1 + flareOut * 0.7).toFixed(1)} ${(topY + 46).toFixed(1)} ${(x1 + flareOut).toFixed(1)} ${(dip - 4).toFixed(1)}`,
+          `Q ${xm.toFixed(1)} ${(dip + 11).toFixed(1)} ${(x0 + flareOut * 0.5).toFixed(1)} ${(dip - 4).toFixed(1)}`,
+          `Z`,
+        ].join(" ");
+
+        g.appendChild(el("path", { d, fill: i % 2 === 0 ? "url(#pleatGrad)" : "url(#pleatGradDeep)" }));
+        g.appendChild(el("path", { d, fill: "url(#valanceTopShadow)" }));
+        trimPts.push({ x0: x0 + flareOut * 0.5, xm, x1: x1 + flareOut, dip });
+      }
+
+      let trimPath = `M ${trimPts[0].x0.toFixed(1)} ${(trimPts[0].dip - 5).toFixed(1)}`;
+      for (const p of trimPts) {
+        trimPath += ` Q ${p.xm.toFixed(1)} ${(p.dip + 10).toFixed(1)} ${p.x1.toFixed(1)} ${(p.dip - 5).toFixed(1)}`;
+      }
+      g.appendChild(
+        el("path", {
+          d: trimPath,
+          fill: "none",
+          stroke: "#6f4109",
+          "stroke-width": "5",
+          "stroke-linecap": "round",
+          opacity: "0.75",
+        })
+      );
+      g.appendChild(
+        el("path", {
+          d: trimPath,
+          fill: "none",
+          stroke: "#f3cf76",
+          "stroke-width": "2.6",
+          "stroke-dasharray": "4 2.5",
+          "stroke-linecap": "round",
+        })
+      );
+
+      for (let i = 0; i < trimPts.length; i++) {
+        const p = trimPts[i];
+        g.appendChild(makeMiniTassel(p.x0 + 6, p.dip - 3, 0.92));
+        g.appendChild(makeMiniTassel(p.xm, p.dip + 2, 1.0));
+        if (i === trimPts.length - 1) {
+          g.appendChild(makeMiniTassel(p.x1 - 5, p.dip - 3, 0.92));
+        }
+      }
+    }
+
+    // Build ONE half of the closed vertical velvet curtain (left side x=266..600)
+    function buildClosedPanel(targetGroup) {
+      const xStart = 266;
+      const xEnd = 600;
+      const topY = 152;
+      const pleats = 8;
+      const pw = (xEnd - xStart) / pleats;
+
+      // Solid backing so zero gap ever appears between pleats
+      targetGroup.appendChild(
+        el("rect", { x: xStart, y: topY, width: xEnd - xStart, height: 462, fill: "#7a4708" })
+      );
+
+      for (let i = 0; i < pleats; i++) {
+        const x0 = xStart + i * pw;
+        const x1 = x0 + pw;
+        const xm = x0 + pw * 0.5;
+        // Soft natural ripple along hem (alternating slightly deeper/shallower)
+        const hemY = i % 2 === 0 ? 608 : 614;
+        const swell = i % 2 === 0 ? 1.5 : -1.5;
+
+        const d = [
+          `M ${x0.toFixed(1)} ${topY}`,
+          `L ${x1.toFixed(1)} ${topY}`,
+          `C ${(x1 + swell).toFixed(1)} 320, ${(x1 - swell).toFixed(1)} 470, ${x1.toFixed(1)} ${(hemY - 3).toFixed(1)}`,
+          `Q ${xm.toFixed(1)} ${(hemY + 7).toFixed(1)} ${x0.toFixed(1)} ${(hemY - 3).toFixed(1)}`,
+          `C ${(x0 - swell).toFixed(1)} 470, ${(x0 + swell).toFixed(1)} 320, ${x0.toFixed(1)} ${topY}`,
+          `Z`,
+        ].join(" ");
+
+        targetGroup.appendChild(
+          el("path", { d, fill: i % 2 === 0 ? "url(#pleatGrad)" : "url(#pleatGradDeep)" })
+        );
+
+        // Soft vertical satin highlight running down each fold crest
+        targetGroup.appendChild(
+          el("line", {
+            x1: (xm - 2).toFixed(1),
+            y1: "172",
+            x2: (xm - 2).toFixed(1),
+            y2: (hemY - 10).toFixed(1),
+            stroke: "#ffecad",
+            "stroke-width": i % 2 === 0 ? "2.6" : "1.8",
+            opacity: "0.24",
+          })
+        );
+      }
+
+      // Soft cast shadow immediately underneath valance
+      targetGroup.appendChild(
+        el("rect", { x: xStart, y: topY, width: xEnd - xStart, height: 74, fill: "url(#drapeTopShadow)" })
+      );
+
+      // Subtle pooling bottom fold darkening
+      targetGroup.appendChild(
+        el("rect", { x: xStart, y: 556, width: xEnd - xStart, height: 60, fill: "url(#drapeBotShadow)" })
+      );
+    }
+
+    // Build hanging braided tieback cord & tassel resting loosely on outer edge
+    function buildSideCord(targetGroup, knobX, dir) {
+      const g = el("g", { transform: `translate(${knobX}, 392)` });
+
+      // Cast shadow on curtain edge
+      g.appendChild(
+        el("path", {
+          d: `M ${dir * 2} 4 C ${dir * 9} 26 ${dir * 10} 58 ${dir * 1} 68 C ${-dir * 5} 58 ${-dir * 4} 26 ${dir * 2} 4`,
+          fill: "none",
+          stroke: "#4c2a04",
+          "stroke-width": "7",
+          opacity: "0.28",
+        })
+      );
+
+      // Braided loop cord hanging vertically from holdback knob
+      const loopPath = `M 0 2 C ${dir * 8} 26 ${dir * 8} 58 0 70 C ${-dir * 6} 58 ${-dir * 6} 26 0 2`;
+      g.appendChild(
+        el("path", {
+          d: loopPath,
+          fill: "none",
+          stroke: "#8f5c13",
+          "stroke-width": "5.5",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+        })
+      );
+      g.appendChild(
+        el("path", {
+          d: loopPath,
+          fill: "none",
+          stroke: "#f6d880",
+          "stroke-width": "3.1",
+          "stroke-dasharray": "4 3.5",
+          "stroke-linecap": "round",
+        })
+      );
+
+      // Brass wall holdback button/knob at top
+      g.appendChild(el("circle", { cx: "0", cy: "0", r: "6.5", fill: "url(#finialGrad)" }));
+
+      // Rounded tassel knot bead + braided collar + silky skirt
+      g.appendChild(el("ellipse", { cx: "0", cy: "71", rx: "7", ry: "5.5", fill: "url(#finialGrad)" }));
+      g.appendChild(el("rect", { x: "-6", y: "76", width: "12", height: "5", rx: "2", fill: "#b87e1d" }));
+      g.appendChild(el("line", { x1: "-5.5", y1: "78.5", x2: "5.5", y2: "78.5", stroke: "#fae39e", "stroke-width": "1.1", "stroke-dasharray": "2 1.5" }));
+      g.appendChild(
+        el("path", {
+          d: "M -6 80.5 L -12 118 Q 0 124 12 118 L 6 80.5 Z",
+          fill: "url(#tasselGrad)",
+        })
+      );
+      for (let i = -5; i <= 5; i++) {
+        g.appendChild(
+          el("line", {
+            x1: (i * 1.05).toFixed(1),
+            y1: "82",
+            x2: (i * 2.05).toFixed(1),
+            y2: "119",
+            stroke: i % 2 === 0 ? "#6d4009" : "#fae39c",
+            "stroke-width": "0.8",
+            opacity: "0.68",
+          })
+        );
+      }
+
+      targetGroup.appendChild(g);
+    }
+
+    buildValance();
+    buildClosedPanel(document.getElementById("closed-left"));
+    buildClosedPanel(document.getElementById("closed-right"));
+    buildSideCord(document.getElementById("side-cord-left"), 261, -1);
+    buildSideCord(document.getElementById("side-cord-right"), 939, 1);
+
+    const stage = document.getElementById("stage");
+    const toggleBtn = document.getElementById("toggle-open");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isOpen = false;
+
+    function toggleCurtain() {
+      if (reduced) return;
+      isOpen = !isOpen;
+      stage.classList.toggle("opened", isOpen);
+      toggleBtn.textContent = isOpen ? "Close Curtain" : "Preview Open";
+    }
+
+    toggleBtn.addEventListener("click", toggleCurtain);
+  </script>
+</body>
+</html>

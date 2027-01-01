@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="title desc">
+  <title id="title">Royal Veterinary Clinic monogram</title>
+  <desc id="desc">A navy and gold shield with a gold veterinary cross and an ivory RL monogram.</desc>
+  <path d="M120 8 222 45v82c0 66-43 111-102 134C61 238 18 193 18 127V45L120 8Z" fill="#0B1D51" stroke="#D4AF37" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M120 25 205 56v70c0 54-34 92-85 114-51-22-85-60-85-114V56l85-31Z" fill="none" stroke="#D4AF37" stroke-opacity=".58" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M120 52v26M107 65h26" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+  <text x="120" y="158" text-anchor="middle" fill="#FAF8F5" font-family="Georgia, 'Times New Roman', serif" font-size="72" letter-spacing="-4">RL</text>
+  <path d="M84 180h72" stroke="#D4AF37" stroke-width="2"/>
+  <path d="M104 194c5 8 10 12 16 16 6-4 11-8 16-16" fill="none" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+  <title id="title">Royal Veterinary Clinic monogram with feathers</title>
+  <desc id="desc">A navy and gold RL crest with two upward-sweeping feather ornaments.</desc>
+  <g fill="#FAF8F5" stroke="#D4AF37" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M148 273C122 251 76 223 53 193 36 171 37 146 46 126c17 23 39 41 61 54-17-27-20-52-11-73 24 22 40 52 46 82-1-29 5-52 17-68 16 37 17 83 8 122l-8 34Z"/>
+    <path d="M152 273c26-22 72-50 95-80 17-22 16-47 7-67-17 23-39 41-61 54 17-27 20-52 11-73-24 22-40 52-46 82 1-29-5-52-17-68-16 37-17 83-8 122l8 34Z"/>
+  </g>
+  <g fill="none" stroke="#9A7B1C" stroke-width="1.5" stroke-linecap="round" opacity=".9">
+    <path d="M150 267Q115 202 46 126M142 251Q101 215 59 185M135 237Q107 189 96 144M132 220Q119 183 109 180M158 251Q199 215 241 185M165 237Q193 189 204 144M168 220Q181 183 191 180"/>
+    <path d="M69 150Q80 164 95 174M75 141Q88 154 102 164M84 132Q95 146 108 155M231 150Q220 164 205 174M225 141Q212 154 198 164M216 132Q205 146 192 155"/>
+  </g>
+  <path d="M150 14 235 45v70c0 55-35 92-85 111-50-19-85-56-85-111V45l85-31Z" fill="#0B1D51" stroke="#D4AF37" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M150 31 220 56v59c0 43-26 73-70 91-44-18-70-48-70-91V56l70-25Z" fill="none" stroke="#D4AF37" stroke-opacity=".58" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M150 55v23m-12-11h24" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+  <text x="150" y="158" text-anchor="middle" fill="#FAF8F5" font-family="Georgia, 'Times New Roman', serif" font-size="66" letter-spacing="-4">RL</text>
+  <path d="M118 177h64" stroke="#D4AF37" stroke-width="2"/>
+  <path d="M137 190c4 7 8 10 13 13 5-3 9-6 13-13" fill="none" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
