@@ -18,29 +18,29 @@ export const SITE_CONTACT: SiteContactInfo = {
 };
 
 export const BRAND_LOGO_SRC = "/royal-veterinary-clinic-logo-photo-feathers.svg";
-export const HERO_BANNER_SRC = "/RL banner.png";
-export const CONSULTATION_IMAGE_SRC = "/RL 4.jpeg";
+export const HERO_BANNER_SRC = "/hero-banner.webp";
+export const CONSULTATION_IMAGE_SRC = "/consultation-vet.webp";
 
 // Hero slideshow images in required order: poultry, pigs, cattle
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "poultry",
     label: "Poultry",
-    src: "/hero-slide-poultry.jpg",
+    src: "/hero-slide-poultry.webp",
     alt: "Veterinarian in a white coat holding a brown hen in front of a wooden poultry coop",
     objectPosition: "50% 25%",
   },
   {
     id: "pigs",
     label: "Pigs",
-    src: "/hero-slide-pigs.jpg",
+    src: "/hero-slide-pigs.webp",
     alt: "Handler in blue RL overalls smiling while holding a piglet inside a pig pen",
     objectPosition: "50% 20%",
   },
   {
     id: "cattle",
     label: "Cattle",
-    src: "/hero-slide-cattle.jpg",
+    src: "/hero-slide-cattle.webp",
     alt: "Handler smiling beside a black-and-white dairy cow inside a barn",
     objectPosition: "50% 22%",
   },
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
     index: 0,
     cardTitle: "Royal (Super) Combact",
     orderName: "Royal Super Combact",
-    image: "/Royal Combact.png",
+    image: "/product-royal-combact.webp",
     cardAlt: "Royal Super Combact product",
     orderAlt: "Royal Super Combact",
     availability: "Available In - [200ml & 500ml]",
@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
     index: 1,
     cardTitle: "Solution-C",
     orderName: "Solution-C",
-    image: "/Solution-C.png",
+    image: "/product-solution-c.webp",
     cardAlt: "Solution-C product",
     orderAlt: "Solution-C",
     availability: "Available In - [200ml & 500ml]",
@@ -92,7 +92,7 @@ export const PRODUCTS: Product[] = [
     index: 2,
     cardTitle: "Solution-E",
     orderName: "Solution-E",
-    image: "/Solution-E.png",
+    image: "/product-solution-e.webp",
     cardAlt: "Solution-E product",
     orderAlt: "Solution-E",
     availability: "Available In - [200ml & 500ml]",
@@ -111,7 +111,7 @@ export const PRODUCTS: Product[] = [
     index: 3,
     cardTitle: "Royal (Cure) Solution",
     orderName: "Royal Cure Solution",
-    image: "/Royal Solution.png",
+    image: "/product-royal-solution.webp",
     cardAlt: "Royal Cure Solution product",
     orderAlt: "Royal Cure Solution",
     availability: "Available In - [200ml & 500ml]",

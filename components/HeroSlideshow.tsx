@@ -16,6 +16,8 @@ export function HeroSlideshow({
   autoPlayEnabled,
 }: HeroSlideshowProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  // Only mount slide 0 initially so off-screen slides do not compete with first paint.
+  const [loadedIndices, setLoadedIndices] = useState<number[]>([0]);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
@@ -49,10 +51,15 @@ export function HeroSlideshow({
       document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, []);
 
+  const ensureSlideLoaded = useCallback((index: number) => {
+    setLoadedIndices((prev) => (prev.includes(index) ? prev : [...prev, index]));
+  }, []);
+
   const goToSlide = useCallback(
     (index: number, announce = true) => {
       if (count === 0) return;
       const nextIndex = ((index % count) + count) % count;
+      ensureSlideLoaded(nextIndex);
       setActiveIndex(nextIndex);
       setResetKey((prev) => prev + 1);
       if (announce) {
@@ -62,8 +69,31 @@ export function HeroSlideshow({
         );
       }
     },
-    [count, slides]
+    [count, slides, ensureSlideLoaded]
   );
+
+  // Preload only the upcoming slide once the Royal Intro completes (never all slides upfront).
+  useEffect(() => {
+    if (count <= 1 || !autoPlayEnabled || prefersReducedMotion || isTabHidden) {
+      return;
+    }
+    const nextIndex = (activeIndex + 1) % count;
+    if (loadedIndices.includes(nextIndex)) {
+      return;
+    }
+    const preloadTimer = window.setTimeout(() => {
+      ensureSlideLoaded(nextIndex);
+    }, 1500);
+    return () => window.clearTimeout(preloadTimer);
+  }, [
+    count,
+    autoPlayEnabled,
+    prefersReducedMotion,
+    isTabHidden,
+    activeIndex,
+    loadedIndices,
+    ensureSlideLoaded,
+  ]);
 
   // Auto-advance only after the Royal Intro finishes, and pause when reduced
   // motion is preferred, while hovered/focused, or when the tab is hidden.
@@ -80,7 +110,11 @@ export function HeroSlideshow({
     }
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % count);
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % count;
+        ensureSlideLoaded(next);
+        return next;
+      });
       setManualAnnouncement("");
     }, SLIDE_INTERVAL_MS);
 
@@ -93,6 +127,7 @@ export function HeroSlideshow({
     hasFocus,
     isTabHidden,
     resetKey,
+    ensureSlideLoaded,
   ]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -130,11 +165,14 @@ export function HeroSlideshow({
           setHasFocus(false);
         }
       }}
-      className="w-full rounded-[10px] border border-[var(--border-on-dark)] bg-navy/75 p-2 shadow-[0_18px_44px_rgba(11,29,81,0.4)] backdrop-blur-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+      className="w-full rounded-[10px] border border-[var(--border-on-dark)] bg-navy/85 p-2 shadow-[0_18px_44px_rgba(11,29,81,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
     >
       {/* Photo frame sized to match the 1024x571 source ratio so animals stay uncropped */}
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[6px] border border-gold/25 bg-navy">
         {slides.map((slide, index) => {
+          if (!loadedIndices.includes(index)) {
+            return null;
+          }
           const isActive = index === activeIndex;
           return (
             <img
@@ -142,7 +180,8 @@ export function HeroSlideshow({
               src={slide.src}
               alt={slide.alt}
               aria-hidden={!isActive}
-              loading={index === 0 ? "eager" : "lazy"}
+              loading="eager"
+              fetchPriority={index === 0 ? "high" : "low"}
               decoding="async"
               style={{ objectPosition: slide.objectPosition }}
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out motion-reduce:transition-none ${

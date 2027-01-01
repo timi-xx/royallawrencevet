@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   description:
     "Royal Veterinary Clinic — livestock health essentials, veterinary consultations, and animal health products.",
   icons: {
-    icon: "/royal.jpg",
+    icon: "/favicon-rl.png",
   },
 };
 

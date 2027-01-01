@@ -20,6 +20,8 @@ export function HeroSection({
         src={HERO_BANNER_SRC}
         alt=""
         aria-hidden="true"
+        loading="eager"
+        fetchPriority="high"
         decoding="async"
       />
       <div

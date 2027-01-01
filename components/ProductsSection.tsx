@@ -80,6 +80,7 @@ export function ProductsSection({
                     className="service-image h-full w-full object-contain mix-blend-multiply"
                     src={product.image}
                     alt={product.cardAlt}
+                    loading="lazy"
                     decoding="async"
                     width={220}
                     height={220}

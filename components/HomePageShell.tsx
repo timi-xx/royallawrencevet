@@ -12,7 +12,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ProductQuickAddModal } from "@/components/ProductQuickAddModal";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { RoyalIntro, type RoyalIntroHostPhase } from "@/components/RoyalIntro";
-import { SectionRope } from "@/components/SectionRope";
+// Ultra-fast tiled WebP rope (Option 1) — legacy SVG version kept in components/SectionRope.tsx
+import { SectionRopeTiled } from "@/components/SectionRopeTiled";
 import type { Product } from "@/types/site";
 
 export function HomePageShell() {
@@ -58,7 +59,7 @@ export function HomePageShell() {
         <SiteHeader />
 
         <div className="relative overflow-x-clip">
-          <SectionRope />
+          <SectionRopeTiled />
 
           <main id="main-content">
             <HeroSection
