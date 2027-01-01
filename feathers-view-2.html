@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View 2 — Horizontal Royal Gold Feathers (2D Code)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --gold: #c89d4e;
+      --gold-dark: #8c6326;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, 1440px);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg#view2-scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Gentle opposing breath along top and bottom frame */
+    .feather-float-top {
+      transform-box: view-box;
+      transform-origin: 292px 214px;
+      animation: floatTop 7.2s ease-in-out infinite;
+    }
+
+    .feather-float-bottom {
+      transform-box: view-box;
+      transform-origin: 292px 461px;
+      animation: floatBottom 7.6s ease-in-out infinite;
+    }
+
+    @keyframes floatTop {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-0.7deg); }
+    }
+
+    @keyframes floatBottom {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(0.7deg); }
+    }
+
+    .preview-bar {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(200, 157, 78, 0.42);
+      box-shadow: 0 8px 26px rgba(138, 96, 38, 0.14);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .btn {
+      padding: 0.46rem 1.05rem;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e7c87e, #be9142);
+      color: #2b1d08;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--gold-dark);
+      outline-offset: 2px;
+    }
+
+    .view-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      padding-inline: 0.45rem;
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .feather-float-top,
+      .feather-float-bottom {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <svg
+      id="view2-scene"
+      viewBox="0 0 1200 675"
+      width="1200"
+      height="675"
+      role="img"
+      aria-label="Mirrored pair of horizontal royal gold feathers framing the top and bottom of the canvas"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <!-- Identical metallic royal gold palette to View 1 -->
+        <linearGradient id="plumeGoldA" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#875d24" />
+          <stop offset="32%" stop-color="#c49547" />
+          <stop offset="68%" stop-color="#ebd091" />
+          <stop offset="100%" stop-color="#a87a34" />
+        </linearGradient>
+
+        <linearGradient id="plumeGoldB" x1="0" y1="1" x2="0.8" y2="0">
+          <stop offset="0%" stop-color="#9e7232" />
+          <stop offset="40%" stop-color="#d7b164" />
+          <stop offset="76%" stop-color="#f7e4b4" />
+          <stop offset="100%" stop-color="#b98a3f" />
+        </linearGradient>
+
+        <linearGradient id="plumeShadow" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#6e4b1c" />
+          <stop offset="55%" stop-color="#ab7f39" />
+          <stop offset="100%" stop-color="#d9b66c" />
+        </linearGradient>
+
+        <linearGradient id="rachisGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6c491c" />
+          <stop offset="28%" stop-color="#d4ad60" />
+          <stop offset="52%" stop-color="#fff0c6" />
+          <stop offset="78%" stop-color="#a67933" />
+          <stop offset="100%" stop-color="#5d3d16" />
+        </linearGradient>
+
+        <linearGradient id="quillTipGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f5dfb0" />
+          <stop offset="55%" stop-color="#b5863d" />
+          <stop offset="100%" stop-color="#684519" />
+        </linearGradient>
+
+        <filter id="softGlow" x="-8%" y="-12%" width="116%" height="124%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8b6226" flood-opacity="0.12" />
+        </filter>
+
+        <!-- Left-to-right growth reveal clip -->
+        <clipPath id="sweepClip">
+          <rect id="sweep-rect" x="0" y="0" width="1200" height="675" />
+        </clipPath>
+      </defs>
+
+      <g clip-path="url(#sweepClip)" filter="url(#softGlow)">
+        <!-- Top horizontal feather (quill left, plume right, arching upward) -->
+        <g class="feather-float-top">
+          <g transform="translate(956, -54) scale(1.04, 1) rotate(90)">
+            <g id="feather-top"></g>
+          </g>
+        </g>
+
+        <!-- Bottom horizontal feather (exact vertical mirror of top feather) -->
+        <g class="feather-float-bottom">
+          <g transform="translate(0, 675) scale(1, -1)">
+            <g transform="translate(956, -54) scale(1.04, 1) rotate(90)">
+              <g id="feather-bottom"></g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </main>
+
+  <div class="preview-bar" role="region" aria-label="View 2 controls">
+    <span class="view-tag">View 2 &bull; 2D Code</span>
+    <button id="replay-grow" class="btn" type="button">Preview Grow</button>
+  </div>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+      return node;
+    }
+
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    // Exact shared feather spine & vane geometry from View 1
+    const P0 = { x: 268, y: 638 };
+    const P1 = { x: 174, y: 492 };
+    const P2 = { x: 126, y: 248 };
+    const P3 = { x: 226, y: 44  };
+
+    function bezierPoint(t) {
+      const u = 1 - t;
+      const u2 = u * u, u3 = u2 * u;
+      const t2 = t * t, t3 = t2 * t;
+      return {
+        x: u3 * P0.x + 3 * u2 * t * P1.x + 3 * u * t2 * P2.x + t3 * P3.x,
+        y: u3 * P0.y + 3 * u2 * t * P1.y + 3 * u * t2 * P2.y + t3 * P3.y,
+      };
+    }
+
+    function bezierTangent(t) {
+      const u = 1 - t;
+      const dx = 3 * u * u * (P1.x - P0.x) + 6 * u * t * (P2.x - P1.x) + 3 * t * t * (P3.x - P2.x);
+      const dy = 3 * u * u * (P1.y - P0.y) + 6 * u * t * (P2.y - P1.y) + 3 * t * t * (P3.y - P2.y);
+      const len = Math.hypot(dx, dy) || 1;
+      return { x: dx / len, y: dy / len };
+    }
+
+    function outerNormal(t) {
+      const tan = bezierTangent(t);
+      return { x: tan.y, y: -tan.x };
+    }
+
+    function outerWidth(t) {
+      if (t <= 0.16) return 0;
+      const k = Math.min(1, (t - 0.16) / 0.84);
+      return Math.pow(Math.sin(k * Math.PI * 0.96), 0.72) * 80;
+    }
+
+    function innerWidth(t) {
+      if (t <= 0.18) return 0;
+      const k = Math.min(1, (t - 0.18) / 0.82);
+      return Math.pow(Math.sin(k * Math.PI * 0.97), 0.78) * 58;
+    }
+
+    function buildRoyalGoldFeather(targetGroup, seed = 2026) {
+      const rand = createRng(seed);
+
+      const backOuter = [];
+      const backInner = [];
+      for (let i = 0; i <= 40; i++) {
+        const t = 0.2 + (i / 40) * 0.79;
+        const p = bezierPoint(t);
+        const n = outerNormal(t);
+        const ow = outerWidth(t) * 0.62;
+        const iw = innerWidth(t) * 0.62;
+        backOuter.push(`${(p.x + n.x * ow).toFixed(1)},${(p.y + n.y * ow).toFixed(1)}`);
+        backInner.unshift(`${(p.x - n.x * iw).toFixed(1)},${(p.y - n.y * iw).toFixed(1)}`);
+      }
+      targetGroup.appendChild(
+        el("path", {
+          d: `M ${backOuter.join(" L ")} L ${backInner.join(" L ")} Z`,
+          fill: "url(#plumeShadow)",
+          opacity: "0.72",
+        })
+      );
+
+      const outerPlumes = [
+        [0.19, 0.30, 0.88],
+        [0.27, 0.39, 0.96],
+        [0.36, 0.49, 1.03],
+        [0.45, 0.59, 1.06],
+        [0.54, 0.69, 1.02],
+        [0.64, 0.78, 0.97],
+        [0.73, 0.86, 0.91],
+        [0.81, 0.93, 0.82],
+        [0.88, 1.00, 0.72],
+      ];
+
+      const innerPlumes = [
+        [0.21, 0.33, 0.86],
+        [0.30, 0.43, 0.98],
+        [0.40, 0.53, 1.04],
+        [0.50, 0.63, 1.02],
+        [0.60, 0.73, 0.96],
+        [0.69, 0.82, 0.90],
+        [0.78, 0.91, 0.84],
+        [0.86, 1.00, 0.74],
+      ];
+
+      const silkPalette = [
+        "#6e4a1c", "#8f6528", "#b3843c", "#cea356",
+        "#e4c47d", "#f5e0ab", "#fff3cf", "#a67933",
+      ];
+
+      function renderPlumeGroup(segments, isOuter) {
+        const sign = isOuter ? 1 : -1;
+        const wFn = isOuter ? outerWidth : innerWidth;
+        const g = el("g");
+
+        segments.forEach(([t0, t1, scaleW], idx) => {
+          const pBase = bezierPoint(t0);
+          const pMid  = bezierPoint(t0 + (t1 - t0) * 0.48);
+          const pTop  = bezierPoint(t1);
+          const tanTop = bezierTangent(t1);
+          const nMid = outerNormal(t0 + (t1 - t0) * 0.48);
+          const nTip = outerNormal(Math.min(0.99, t1 - 0.04));
+
+          const span = wFn(t0 + (t1 - t0) * 0.55) * scaleW;
+          const isTipPlume = t1 >= 0.99;
+
+          const lift = isTipPlume ? 6 : 22 + (1 - t0) * 18;
+          const tipX = isTipPlume
+            ? P3.x + sign * nTip.x * 4
+            : pTop.x + sign * nTip.x * (span * 0.88) + tanTop.x * lift;
+          const tipY = isTipPlume
+            ? P3.y + sign * nTip.y * 2
+            : pTop.y + sign * nTip.y * (span * 0.88) + tanTop.y * lift;
+
+          const bellyX = pMid.x + sign * nMid.x * (span * 0.98);
+          const bellyY = pMid.y + sign * nMid.y * (span * 0.98);
+
+          const innerCtrlX = pTop.x + sign * nTip.x * (span * 0.34);
+          const innerCtrlY = pTop.y + sign * nTip.y * (span * 0.34);
+
+          g.appendChild(
+            el("path", {
+              d: `M ${pBase.x.toFixed(1)} ${pBase.y.toFixed(1)}
+                  Q ${bellyX.toFixed(1)} ${bellyY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}
+                  Q ${innerCtrlX.toFixed(1)} ${innerCtrlY.toFixed(1)} ${pTop.x.toFixed(1)} ${pTop.y.toFixed(1)} Z`,
+              fill: idx % 2 === 0 ? "url(#plumeGoldA)" : "url(#plumeGoldB)",
+              opacity: isOuter ? "0.96" : "0.94",
+            })
+          );
+
+          const barbCount = isTipPlume ? 18 : 22;
+          for (let b = 0; b < barbCount; b++) {
+            const f = b / (barbCount - 1);
+            const tb = t0 + (t1 - t0) * (0.04 + f * 0.9);
+            const bp = bezierPoint(tb);
+            const bn = outerNormal(tb);
+            const bt = bezierTangent(tb);
+
+            const lenScale = Math.pow(Math.sin(f * Math.PI * 0.92 + 0.14), 0.72);
+            const blen = Math.max(8, span * (0.45 + 0.56 * lenScale) * (isTipPlume ? (1 - f * 0.52) : 1));
+            const bLift = 8 + (1 - f) * 14 + (isTipPlume ? 4 : 10);
+
+            const ex = bp.x + sign * bn.x * blen + bt.x * (bLift * 0.92);
+            const ey = bp.y + sign * bn.y * blen + bt.y * (bLift * 0.92);
+            const cx = bp.x + sign * bn.x * (blen * 0.58) + bt.x * (bLift * 0.18);
+            const cy = bp.y + sign * bn.y * (blen * 0.58) + bt.y * (bLift * 0.18);
+
+            let colorIdx = Math.floor(rand() * silkPalette.length);
+            if (f > 0.3 && f < 0.72 && rand() > 0.35) {
+              colorIdx = 4 + Math.floor(rand() * 3);
+            } else if (f < 0.18 && rand() > 0.3) {
+              colorIdx = Math.floor(rand() * 3);
+            }
+
+            g.appendChild(
+              el("path", {
+                d: `M ${bp.x.toFixed(1)} ${bp.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+                fill: "none",
+                stroke: silkPalette[colorIdx],
+                "stroke-width": (0.65 + rand() * 0.95).toFixed(2),
+                "stroke-linecap": "round",
+                opacity: (0.42 + rand() * 0.48).toFixed(2),
+              })
+            );
+          }
+        });
+
+        return g;
+      }
+
+      targetGroup.appendChild(renderPlumeGroup(outerPlumes, true));
+      targetGroup.appendChild(renderPlumeGroup(innerPlumes, false));
+
+      const downGroup = el("g");
+      for (let i = 0; i < 42; i++) {
+        const isOuter = i % 2 === 0;
+        const sign = isOuter ? 1 : -1;
+        const t = 0.11 + rand() * 0.14;
+        const bp = bezierPoint(t);
+        const bn = outerNormal(t);
+        const bt = bezierTangent(t);
+
+        const len = 14 + rand() * 38;
+        const droop = (rand() - 0.38) * 18;
+        const curl = (rand() - 0.5) * 20;
+
+        const ex = bp.x + sign * bn.x * len + bt.x * droop;
+        const ey = bp.y + sign * bn.y * len + bt.y * droop;
+        const cx = bp.x + sign * bn.x * (len * 0.52) + bt.x * (droop * 0.4 + curl);
+        const cy = bp.y + sign * bn.y * (len * 0.52) + bt.y * (droop * 0.4 + curl * 0.5);
+
+        downGroup.appendChild(
+          el("path", {
+            d: `M ${bp.x.toFixed(1)} ${bp.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+            fill: "none",
+            stroke: rand() > 0.4 ? "#cfa85c" : "#8f6528",
+            "stroke-width": (0.55 + rand() * 0.85).toFixed(2),
+            "stroke-linecap": "round",
+            opacity: (0.36 + rand() * 0.45).toFixed(2),
+          })
+        );
+      }
+      targetGroup.appendChild(downGroup);
+
+      const leftEdge = [];
+      const rightEdge = [];
+      const ridgePoints = [];
+      const samples = 44;
+
+      for (let i = 0; i <= samples; i++) {
+        const t = i / samples;
+        const p = bezierPoint(t);
+        const n = outerNormal(t);
+        const halfW = t < 0.03 ? 2.4 + t * 80 : 4.9 * Math.pow(1 - t * 0.88, 1.32);
+
+        leftEdge.push(`${(p.x + n.x * halfW).toFixed(2)},${(p.y + n.y * halfW).toFixed(2)}`);
+        rightEdge.unshift(`${(p.x - n.x * halfW).toFixed(2)},${(p.y - n.y * halfW).toFixed(2)}`);
+        ridgePoints.push(`${(p.x + n.x * halfW * 0.24).toFixed(2)},${(p.y + n.y * halfW * 0.24).toFixed(2)}`);
+      }
+
+      targetGroup.appendChild(
+        el("path", {
+          d: `M ${P0.x + 1.5} ${P0.y + 1} C ${P1.x + 2} ${P1.y} ${P2.x + 2} ${P2.y} ${P3.x + 1} ${P3.y}`,
+          fill: "none",
+          stroke: "#5c3c16",
+          "stroke-width": "3.2",
+          "stroke-linecap": "round",
+          opacity: "0.35",
+        })
+      );
+
+      targetGroup.appendChild(
+        el("path", {
+          d: `M ${leftEdge.join(" L ")} L ${rightEdge.join(" L ")} Z`,
+          fill: "url(#rachisGrad)",
+        })
+      );
+
+      targetGroup.appendChild(
+        el("path", {
+          d: `M ${ridgePoints.join(" L ")}`,
+          fill: "none",
+          stroke: "#fff7dc",
+          "stroke-width": "1.2",
+          "stroke-linecap": "round",
+          opacity: "0.82",
+        })
+      );
+
+      targetGroup.appendChild(
+        el("ellipse", {
+          cx: (P0.x - 1).toFixed(1),
+          cy: (P0.y - 4).toFixed(1),
+          rx: "2.2",
+          ry: "5.2",
+          fill: "url(#quillTipGrad)",
+          transform: `rotate(-30 ${(P0.x - 1).toFixed(1)} ${(P0.y - 4).toFixed(1)})`,
+        })
+      );
+    }
+
+    buildRoyalGoldFeather(document.getElementById("feather-top"), 2026);
+    buildRoyalGoldFeather(document.getElementById("feather-bottom"), 2026);
+
+    // Cross-browser left-to-right growth test via requestAnimationFrame
+    const sweepRect = document.getElementById("sweep-rect");
+    const replayBtn = document.getElementById("replay-grow");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let growRaf = null;
+
+    function playGrow() {
+      if (growRaf) cancelAnimationFrame(growRaf);
+      if (reduced) {
+        sweepRect.setAttribute("x", "0");
+        sweepRect.setAttribute("width", "1200");
+        return;
+      }
+
+      const start = performance.now();
+      const duration = 1800;
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const w = eased * 1200;
+        sweepRect.setAttribute("x", "0");
+        sweepRect.setAttribute("width", w.toFixed(1));
+        if (t < 1) {
+          growRaf = requestAnimationFrame(step);
+        } else {
+          growRaf = null;
+        }
+      }
+
+      sweepRect.setAttribute("x", "0");
+      sweepRect.setAttribute("width", "0");
+      growRaf = requestAnimationFrame(step);
+    }
+
+    replayBtn.addEventListener("click", playGrow);
+  </script>
+</body>
+</html>
