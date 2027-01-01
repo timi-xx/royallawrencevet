@@ -1,0 +1,473 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 50% 48%,
+    #ffffff 0%,
+    #faf6ec 56%,
+    #f0e6d0 100%
+  );
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.72s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.72s ease;
+  will-change: opacity;
+}
+
+.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.done .stage {
+  transform: scale(1.028);
+}
+
+.done .skipBtn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.done .v1SwayL,
+.done .v1SwayR,
+.done .v2SwayT,
+.done .v2SwayB,
+.done .sparkle,
+.done .mote {
+  animation-play-state: paused;
+}
+
+.stage {
+  position: relative;
+  width: min(96vw, calc(96vh * 16 / 9), 1360px);
+  max-height: 96vh;
+  aspect-ratio: 16 / 9;
+  padding: 0.5rem;
+  transform: scale(1);
+  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.stageInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.royalStage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ambientSvg {
+  pointer-events: none;
+}
+
+.curtainSvg {
+  pointer-events: none;
+}
+
+.skipBtn {
+  position: fixed;
+  top: clamp(0.85rem, 2.5vw, 1.65rem);
+  right: clamp(0.85rem, 2.5vw, 2rem);
+  z-index: 10010;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 10px rgba(11, 29, 81, 0.08);
+  color: #0b1d51;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.skipBtn:hover {
+  background: #ffffff;
+  border-color: #9a7b1c;
+}
+
+.skipBtn:focus-visible {
+  outline: 3px solid #0b1d51;
+  outline-offset: 3px;
+}
+
+/* GPU-composited clip-path reveal wrappers for framing feathers */
+.v1Clip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(100% -4% -4% -4%);
+  transition: clip-path 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
+}
+
+.showV1 .v1Clip {
+  clip-path: inset(-4% -4% -4% -4%);
+}
+
+.v2Clip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(-12% 100% -12% -4%);
+  transition: clip-path 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
+}
+
+.showV2 .v2Clip {
+  clip-path: inset(-12% -4% -12% -4%);
+}
+
+/* Tightly bounded feather canvas positions matching 1200x675 stage coords */
+.featherCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.featherCanvasMirrorX {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+/* V1 left: x=18/1200=1.5%, y=11/675=1.6296%, w=240/1200=20%, h=652/675=96.5926% */
+.v1SwayL {
+  position: absolute;
+  left: 1.5%;
+  top: 1.6296%;
+  width: 20%;
+  height: 96.5926%;
+  transform-origin: 85.42% 96.17%;
+  animation: swayL 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* V1 right: exact mirror of V1 left */
+.v1SwayR {
+  position: absolute;
+  right: 1.5%;
+  top: 1.6296%;
+  width: 20%;
+  height: 96.5926%;
+  transform-origin: 14.58% 96.17%;
+  animation: swayR 7.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* V2 top: x=298/1200=24.8333%, y=-4/675=-0.5926%, w=588/1200=49%, h=156/675=23.1111% */
+.v2SwayT {
+  position: absolute;
+  left: 24.8333%;
+  top: -0.5926%;
+  width: 49%;
+  height: 23.1111%;
+  transform-origin: 3.91% 84.62%;
+  animation: swayT 7.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* V2 bottom: x=298/1200=24.8333%, y=523/675=77.4815%, w=49%, h=23.1111% */
+.v2SwayB {
+  position: absolute;
+  left: 24.8333%;
+  top: 77.4815%;
+  width: 49%;
+  height: 23.1111%;
+  transform-origin: 3.91% 15.38%;
+  animation: swayB 8.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes swayL {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(0.75deg);
+  }
+}
+
+@keyframes swayR {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-0.75deg);
+  }
+}
+
+@keyframes swayT {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-0.45deg);
+  }
+}
+
+@keyframes swayB {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
+/* Ambient floating gold dust & sparkles inside SVG */
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.s2 {
+  animation-delay: 0.6s;
+  animation-duration: 3.7s;
+}
+
+.s3 {
+  animation-delay: 1.3s;
+  animation-duration: 2.9s;
+}
+
+.s4 {
+  animation-delay: 0.9s;
+  animation-duration: 4.1s;
+}
+
+.s5 {
+  animation-delay: 1.8s;
+  animation-duration: 3.4s;
+}
+
+.s6 {
+  animation-delay: 0.3s;
+  animation-duration: 3.9s;
+}
+
+.mote {
+  animation: moteFloat 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.m2 {
+  animation-delay: 1.2s;
+  animation-duration: 6.1s;
+}
+
+.m3 {
+  animation-delay: 2.1s;
+  animation-duration: 4.8s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.45) rotate(22deg);
+    opacity: 0.25;
+  }
+}
+
+@keyframes moteFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.9;
+  }
+}
+
+/* Curtain stage states */
+.curtainStage {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 600px 338px;
+  transform: translateY(-16px) scale(0.95);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.showCurtain .curtainStage {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.v4LeftWrap,
+.v4RightWrap {
+  transform-box: view-box;
+  transition:
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.48s ease 0.28s;
+  will-change: transform, opacity;
+}
+
+.v4Seam {
+  transition: opacity 0.2s ease;
+}
+
+.v4Cords {
+  transition: opacity 0.32s ease;
+}
+
+.openCurtain .v4LeftWrap {
+  transform: translateX(-330px);
+  opacity: 0;
+}
+
+.openCurtain .v4RightWrap {
+  transform: translateX(330px);
+  opacity: 0;
+}
+
+.openCurtain .v4Seam,
+.openCurtain .v4Cords {
+  opacity: 0;
+}
+
+.v3LeftWrap,
+.v3RightWrap {
+  transform-box: view-box;
+  opacity: 0;
+  transition:
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+    opacity 0.52s ease 0.05s;
+  will-change: transform, opacity;
+}
+
+.v3LeftWrap {
+  transform: translateX(130px);
+}
+
+.v3RightWrap {
+  transform: translateX(-130px);
+}
+
+.openCurtain .v3LeftWrap,
+.openCurtain .v3RightWrap {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Inline royal logo reveal */
+.royalLogoReveal {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 600px 350px;
+  transform: scale(0.92);
+  transition:
+    opacity 0.44s ease,
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.revealLogo .royalLogoReveal {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.logoShieldDraw {
+  stroke-dasharray: 920;
+  stroke-dashoffset: 920;
+  transition: stroke-dashoffset 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+.revealLogo .logoShieldDraw {
+  stroke-dashoffset: 0;
+}
+
+.logoShieldFill {
+  opacity: 0;
+  transition: opacity 0.4s ease 0.24s;
+}
+
+.revealLogo .logoShieldFill {
+  opacity: 1;
+}
+
+.logoFeatherL {
+  transform-box: fill-box;
+  transform-origin: 95% 95%;
+  transform: rotate(-16deg) scale(0.82);
+  opacity: 0;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    opacity 0.38s ease 0.16s;
+  will-change: transform, opacity;
+}
+
+.logoFeatherR {
+  transform-box: fill-box;
+  transform-origin: 5% 95%;
+  transform: rotate(16deg) scale(0.82);
+  opacity: 0;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    opacity 0.38s ease 0.16s;
+  will-change: transform, opacity;
+}
+
+.revealLogo .logoFeatherL,
+.revealLogo .logoFeatherR {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+
+.logoInnerDetails {
+  opacity: 0;
+  transition: opacity 0.44s ease 0.38s;
+}
+
+.revealLogo .logoInnerDetails {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v1SwayL,
+  .v1SwayR,
+  .v2SwayT,
+  .v2SwayB,
+  .sparkle,
+  .mote {
+    animation: none !important;
+  }
+
+  .intro,
+  .intro * {
+    transition: none !important;
+  }
+
+  .done .stage {
+    transform: none !important;
+  }
+}
