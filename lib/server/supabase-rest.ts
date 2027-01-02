@@ -5,7 +5,8 @@ import {
   CheckoutError,
   type SupabaseServerConfig,
 } from "@/lib/server/checkout-config";
-import type { PackageType } from "@/types/site";
+import { isProductSize } from "@/lib/cart-utils";
+import type { PackageType, ProductSize } from "@/types/site";
 
 const EXPECTED_UNITS_BY_PACKAGE: Record<PackageType, 1 | 6 | 12> = {
   single: 1,
@@ -99,7 +100,7 @@ export interface PublicCatalogueVariant {
   productOrderName: string;
   productDisplayName: string;
   productSlug: string;
-  sizeLabel: "200ml" | "500ml";
+  sizeLabel: ProductSize;
   packageType: PackageType;
   unitsPerPackage: 1 | 6 | 12;
   priceKobo: number;
@@ -160,11 +161,11 @@ export async function fetchActiveCatalogueVariants(
   }> = [];
 
   for (const row of rows as RawCatalogueVariantRow[]) {
+    // Skip sizes this build does not sell (e.g. 200ml before the catalogue
+    // migration is applied) instead of failing the whole catalogue.
+    if (!isProductSize(row.size_label)) continue;
+    const sizeLabel = row.size_label;
     const id = typeof row.id === "string" ? row.id.toLowerCase() : null;
-    const sizeLabel =
-      row.size_label === "200ml" || row.size_label === "500ml"
-        ? row.size_label
-        : null;
     const packageType = isPackageType(row.package_type) ? row.package_type : null;
     const unitsPerPackage =
       packageType !== null &&
@@ -191,7 +192,6 @@ export async function fetchActiveCatalogueVariants(
 
     if (
       !id ||
-      !sizeLabel ||
       !packageType ||
       unitsPerPackage === null ||
       priceKobo === null ||

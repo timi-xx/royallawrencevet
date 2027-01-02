@@ -55,7 +55,7 @@ export function buildOrderConfirmationEmail(
   const textLines = [
     `Hello ${input.customerFirstName},`,
     "",
-    "Payment received. Thank you for your order with Royal Veterinary Clinic.",
+    "Payment received. Thank you for your order with Royal Lawrence Veterinary Clinic.",
     "",
     `Order ID: ${input.publicOrderId}`,
     "Status: Pending delivery",
@@ -77,7 +77,7 @@ export function buildOrderConfirmationEmail(
     "",
     `For manual order inquiries (not live tracking), message us on WhatsApp with your Order ID: ${whatsappUrl}`,
     "",
-    "Royal Veterinary Clinic"
+    "Royal Lawrence Veterinary Clinic"
   );
 
   const customDetailsHtml = input.customOrderDetails
@@ -90,7 +90,7 @@ export function buildOrderConfirmationEmail(
 <html lang="en">
   <body style="margin:0;padding:24px;background:#FAF8F5;color:#1E2433;font-family:Arial,sans-serif;">
     <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(212,175,55,0.45);border-radius:10px;padding:28px;">
-      <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#9A7B1C;">Royal Veterinary Clinic</p>
+      <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#9A7B1C;">Royal Lawrence Veterinary Clinic</p>
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#0B1D51;">Payment received</h1>
       <p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#525E75;">
         Hello ${escapeHtml(input.customerFirstName)}, your payment has been verified and your order is now marked <strong>Pending delivery</strong>.
@@ -121,7 +121,7 @@ export function buildOrderConfirmationEmail(
       </p>
       ${customDetailsHtml}
       <p style="margin:20px 0 0;font-size:13px;line-height:1.55;color:#525E75;">
-        Keep your Order ID for manual WhatsApp inquiries with Royal Veterinary Clinic (this is not live order tracking):<br/>
+        Keep your Order ID for manual WhatsApp inquiries with Royal Lawrence Veterinary Clinic (this is not live order tracking):<br/>
         <a href="${escapeHtml(whatsappUrl)}" style="color:#0B1D51;font-weight:700;">Ask for an update on WhatsApp</a>
       </p>
     </div>

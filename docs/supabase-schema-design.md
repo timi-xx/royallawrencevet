@@ -1,6 +1,6 @@
 # Royal Lawrence — Proposed Supabase Database Design
 
-> **Status:** Initial schema, function-privilege hardening, and 200ml/500ml purchase-option catalogue applied and verified on dedicated dev/test project `royallawrenceofficial_dev` only (production `royallawren-prod` untouched).
+> **Status:** Initial schema, function-privilege hardening, and 200ml/500ml purchase-option catalogue applied and verified on dedicated dev/test project `royallawrenceofficial_dev` only (production `royallawren-prod` untouched). The 250ml-5L catalogue migration (`20270102090000`) is written but not yet applied.
 > **Migration files:**
 > - [`supabase/migrations/20261230123432_initial_schema.sql`](../supabase/migrations/20261230123432_initial_schema.sql) (recorded on dev as `20261230123432` / `initial_schema`)
 > - [`supabase/migrations/20261230124051_revoke_function_execute.sql`](../supabase/migrations/20261230124051_revoke_function_execute.sql) (recorded on dev as `20261230124051` / `revoke_function_execute`)
@@ -19,7 +19,7 @@ The schema covers the agreed first-release persistence model for the catalogue, 
 | Table | Purpose | Key Constraints |
 | --- | --- | --- |
 | `public.products` | Public catalogue items matching current `index.html` / `lib/site-data.ts` facts (no invented claims). | Unique `slug` and `sort_order`; non-blank labels/paths; `is_active` flag. |
-| `public.product_variants` | Distinct sellable product + size + purchase-option variants (`200ml` / `500ml` × `single` / `half_box` / `full_box`) with `units_per_package` and exact package price in **kobo** (`integer`). Legacy `1L`, `2L`, `5L` rows stay in the table with `is_active = false`. | FK → `products(id)` (`ON DELETE RESTRICT`); `package_type` ↔ `units_per_package` check (`single=1`, `half_box=6`, `full_box=12`); `price_kobo > 0`; `currency = 'NGN'`; unique `(product_id, size_label, package_type)` and `(product_id, sort_order)`. |
+| `public.product_variants` | Distinct sellable product + size + purchase-option variants (`250ml` to `5L` × `single` / `half_box` / `full_box`) with `units_per_package` and exact package price in **kobo** (`integer`). Retired rows (such as `200ml`) stay in the table with `is_active = false`. | FK → `products(id)` (`ON DELETE RESTRICT`); `package_type` ↔ `units_per_package` check (`single=1`, `half_box=6`, `full_box=12`); `price_kobo > 0`; `currency = 'NGN'`; unique `(product_id, size_label, package_type)` and `(product_id, sort_order)`. |
 | `public.profiles` | Minimal user profile linked 1:1 to `auth.users(id)` (`email` legacy, `full_name`, `phone`, `role`, plus optional saved checkout contact & Nigeria shipping fields: `first_name`, `last_name`, `shipping_address`, `shipping_city`, `shipping_state`, `shipping_postal_code`). Settings displays email directly from Supabase Auth and keeps country fixed to Nigeria (`NG`). | `role` enum (`customer` \| `staff_admin`), default `'customer'`; non-blank check on saved text fields when non-`NULL`; role protected by trigger + column grants. |
 | `public.orders` | Customer or guest orders with unique non-sequential `public_order_id` (`RL-XXXXXXXXXXXX`), Paystack reference, required customer contact and Nigeria shipping fields, optional ZIP/postal code and custom-order details, `shipping_fee_kobo` snapshot, totals, timestamps, and separate payment/delivery states. | `customer_id` nullable for guest checkout (`ON DELETE SET NULL`); required `customer_first_name`, `customer_last_name`, `customer_phone`, normalized `customer_email`, `shipping_address`, `shipping_city`, `shipping_state`, and `shipping_country_code = 'NG'`; optional `shipping_postal_code` and `custom_order_details` (non-blank when present); `paystack_reference` unique; `shipping_fee_kobo >= 0`; `total_kobo = subtotal_kobo + shipping_fee_kobo`; strict check constraints tying delivery state and `paid_at` to `payment_status = 'paid'`. |
 | `public.order_items` | Purchase-time snapshots (`product_name`, `size_label`, `package_type`, `units_per_package`, package `quantity`, package `unit_price_kobo`, generated `line_total_kobo`). | Optional FKs → `products(id)` / `product_variants(id)` (`ON DELETE SET NULL`) so catalogue updates never alter past orders; `package_type` ↔ `units_per_package` check (`single=1`, `half_box=6`, `full_box=12`); `quantity > 0`; `unit_price_kobo > 0`. |
@@ -62,22 +62,29 @@ Once `payment_status` becomes `'paid'`, the `enforce_order_update_rules` trigger
 
 ---
 
-## 2. Active Catalogue Data (24 Sellable Variants)
+## 2. Active Catalogue Data (90 Sellable Variants)
 
-Matches `lib/site-data.ts` verbatim (stored in exact integer **kobo**; `₦1 = 100 kobo`). Each of the four products has two active sizes (`200ml` and `500ml`) and three purchase options (`single` = 1 unit, `half_box` = 6 units, `full_box` = 12 units). All 500ml prices are exactly 50% higher than the corresponding 200ml prices.
+Matches `lib/site-data.ts` (stored in exact integer **kobo**; `₦1 = 100 kobo`) once `20270102090000_sizes_prices_new_products.sql` is applied. Each of the six products has five active sizes and three purchase options (`single` = 1 unit, `half_box` = 6 units, `full_box` = 12 units). A half box costs 5.5x and a full box 11x the single price.
 
 | Product (`display_name`) | Size | `single` (1 unit) | `half_box` (6 units) | `full_box` (12 units) |
 | --- | --- | ---: | ---: | ---: |
-| `Royal (Super) Combact` | `200ml` | ₦1,000 (`100000`) | ₦5,500 (`550000`) | ₦11,000 (`1100000`) |
+| `Solution-C`, `Solution-E`, `Kappasol 300`, `RoyalVite Super` | `250ml` | ₦500 (`50000`) | ₦2,750 (`275000`) | ₦5,500 (`550000`) |
+| `Solution-C`, `Solution-E`, `Kappasol 300`, `RoyalVite Super` | `500ml` | ₦1,000 (`100000`) | ₦5,500 (`550000`) | ₦11,000 (`1100000`) |
+| `Solution-C`, `Solution-E`, `Kappasol 300`, `RoyalVite Super` | `1L` | ₦2,000 (`200000`) | ₦11,000 (`1100000`) | ₦22,000 (`2200000`) |
+| `Solution-C`, `Solution-E`, `Kappasol 300`, `RoyalVite Super` | `2L` | ₦4,000 (`400000`) | ₦22,000 (`2200000`) | ₦44,000 (`4400000`) |
+| `Solution-C`, `Solution-E`, `Kappasol 300`, `RoyalVite Super` | `4L` | ₦8,000 (`800000`) | ₦44,000 (`4400000`) | ₦88,000 (`8800000`) |
 | `Royal (Super) Combact` | `500ml` | ₦1,500 (`150000`) | ₦8,250 (`825000`) | ₦16,500 (`1650000`) |
-| `Solution-C` | `200ml` | ₦1,000 (`100000`) | ₦5,500 (`550000`) | ₦11,000 (`1100000`) |
-| `Solution-C` | `500ml` | ₦1,500 (`150000`) | ₦8,250 (`825000`) | ₦16,500 (`1650000`) |
-| `Solution-E` | `200ml` | ₦1,000 (`100000`) | ₦5,500 (`550000`) | ₦11,000 (`1100000`) |
-| `Solution-E` | `500ml` | ₦1,500 (`150000`) | ₦8,250 (`825000`) | ₦16,500 (`1650000`) |
-| `Royal (Cure) Solution` | `200ml` | ₦800 (`80000`) | ₦4,400 (`440000`) | ₦8,800 (`880000`) |
-| `Royal (Cure) Solution` | `500ml` | ₦1,200 (`120000`) | ₦6,600 (`660000`) | ₦13,200 (`1320000`) |
+| `Royal (Super) Combact` | `1L` | ₦2,500 (`250000`) | ₦13,750 (`1375000`) | ₦27,500 (`2750000`) |
+| `Royal (Super) Combact` | `2L` | ₦4,000 (`400000`) | ₦22,000 (`2200000`) | ₦44,000 (`4400000`) |
+| `Royal (Super) Combact` | `4L` | ₦7,200 (`720000`) | ₦39,600 (`3960000`) | ₦79,200 (`7920000`) |
+| `Royal (Super) Combact` | `5L` | ₦8,000 (`800000`) | ₦44,000 (`4400000`) | ₦88,000 (`8800000`) |
+| `Royal (Cure) Solution` | `500ml` | ₦1,000 (`100000`) | ₦5,500 (`550000`) | ₦11,000 (`1100000`) |
+| `Royal (Cure) Solution` | `1L` | ₦1,500 (`150000`) | ₦8,250 (`825000`) | ₦16,500 (`1650000`) |
+| `Royal (Cure) Solution` | `2L` | ₦2,500 (`250000`) | ₦13,750 (`1375000`) | ₦27,500 (`2750000`) |
+| `Royal (Cure) Solution` | `4L` | ₦4,200 (`420000`) | ₦23,100 (`2310000`) | ₦46,200 (`4620000`) |
+| `Royal (Cure) Solution` | `5L` | ₦5,000 (`500000`) | ₦27,500 (`2750000`) | ₦55,000 (`5500000`) |
 
-Legacy `1L`, `2L`, and `5L` variant records remain in `public.product_variants` with `is_active = false` (never deleted) so historical order references remain intact while checkout rejects them.
+Variants no longer sold (all `200ml`, plus legacy `5L` for Solution-C and Solution-E) remain in `public.product_variants` with `is_active = false` (never deleted) so historical order references remain intact while checkout rejects them.
 
 ---
 

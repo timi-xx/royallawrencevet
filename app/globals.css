@@ -42,8 +42,8 @@
   --shadow-card-hover: 0 14px 36px rgba(11, 29, 81, 0.1);
   --shadow-modal: 0 24px 64px rgba(11, 29, 81, 0.28);
 
-  --font-heading: var(--font-playfair-display), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-playfair-display-ext), var(--font-playfair-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans-ext), var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-brand: var(--font-cinzel), var(--font-playfair-display), Georgia, serif;
 }
 

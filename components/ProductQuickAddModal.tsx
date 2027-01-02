@@ -8,14 +8,13 @@ import {
   formatNairaFromKobo,
   formatPackageLabel,
 } from "@/lib/cart-utils";
-import type { PackageType, Product } from "@/types/site";
+import type { PackageType, Product, ProductSize } from "@/types/site";
 
 interface ProductQuickAddModalProps {
   product: Product | null;
   onClose: () => void;
 }
 
-const SIZES: Array<"200ml" | "500ml"> = ["200ml", "500ml"];
 const PACKAGES: PackageType[] = ["single", "half_box", "full_box"];
 
 export function ProductQuickAddModal({
@@ -32,14 +31,14 @@ export function ProductQuickAddModal({
     refreshCatalogueVariants,
   } = useCart();
 
-  const [selectedSize, setSelectedSize] = useState<"200ml" | "500ml">("200ml");
+  const [selectedSize, setSelectedSize] = useState<ProductSize>("500ml");
   const [selectedPackage, setSelectedPackage] = useState<PackageType>("half_box");
   const [quantity, setQuantity] = useState<number>(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   useEffect(() => {
     if (!product) return;
-    setSelectedSize("200ml");
+    setSelectedSize(product.sizes[0].size);
     setSelectedPackage("half_box");
     setQuantity(1);
     setAddedFeedback(false);
@@ -55,6 +54,11 @@ export function ProductQuickAddModal({
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [product, onClose]);
+
+  const availableSizes = useMemo(
+    () => Array.from(new Set(product?.sizes.map((opt) => opt.size) ?? [])),
+    [product]
+  );
 
   const approvedOption = useMemo(() => {
     if (!product) return null;
@@ -225,8 +229,8 @@ export function ProductQuickAddModal({
                   <legend className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-navy">
                     1. Choose size
                   </legend>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {SIZES.map((size) => {
+                  <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+                    {availableSizes.map((size) => {
                       const active = selectedSize === size;
                       return (
                         <button
@@ -234,7 +238,7 @@ export function ProductQuickAddModal({
                           type="button"
                           onClick={() => setSelectedSize(size)}
                           aria-pressed={active}
-                          className={`min-h-[44px] cursor-pointer rounded-[6px] border px-4 py-2 text-[14.5px] font-bold transition-all duration-180 ${
+                          className={`min-h-[44px] cursor-pointer rounded-[6px] border px-2 py-2 text-[14.5px] font-bold transition-all duration-180 ${
                             active
                               ? "border-gold bg-navy text-ivory"
                               : "border-[var(--border-gold)] bg-ivory text-navy hover:border-navy"

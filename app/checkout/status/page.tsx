@@ -8,7 +8,7 @@ import { fetchOrderPaymentStatusByPublicId } from "@/lib/server/supabase-rest";
 import { SITE_CONTACT } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Payment Status — Royal Veterinary Clinic",
+  title: "Payment Status — Royal Lawrence Veterinary Clinic",
   description: "View your verified Paystack order payment status.",
 };
 
@@ -124,7 +124,7 @@ export default async function CheckoutStatusPage({
                   </h1>
                   <p className="text-[15px] leading-[1.6] text-muted">
                     No order has been marked paid. If you were debited, please
-                    contact Royal Veterinary Clinic on WhatsApp with your
+                    contact Royal Lawrence Veterinary Clinic on WhatsApp with your
                     reference before retrying.
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default async function CheckoutStatusPage({
                 </p>
                 <p className="mt-1.5 text-[12.5px] leading-[1.5] text-muted">
                   Save this Order ID for manual WhatsApp inquiries with Royal
-                  Veterinary Clinic (this is not live order tracking).
+                  Lawrence Veterinary Clinic (this is not live order tracking).
                 </p>
               </div>
             )}

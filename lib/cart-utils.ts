@@ -1,4 +1,4 @@
-import type { CartItem, PackageType } from "@/types/site";
+import type { CartItem, PackageType, ProductSize } from "@/types/site";
 
 export const CART_STORAGE_KEY = "rl_vet_cart_v1";
 export const CART_MIN_ACTUAL_UNITS = 6;
@@ -6,6 +6,19 @@ export const CART_DISPLAY_SHIPPING_FEE_KOBO = 500_000;
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export const PRODUCT_SIZES: readonly ProductSize[] = [
+  "250ml",
+  "500ml",
+  "1L",
+  "2L",
+  "4L",
+  "5L",
+];
+
+export function isProductSize(value: unknown): value is ProductSize {
+  return PRODUCT_SIZES.some((size) => size === value);
+}
 
 export const PACKAGE_LABELS: Record<PackageType, string> = {
   single: "Single",
@@ -21,7 +34,7 @@ export const PACKAGE_UNITS: Record<PackageType, 1 | 6 | 12> = {
 
 export function buildCartItemKey(
   productOrderName: string,
-  sizeLabel: "200ml" | "500ml",
+  sizeLabel: ProductSize,
   packageType: PackageType
 ): string {
   return `${productOrderName}::${sizeLabel}::${packageType}`;
@@ -103,7 +116,7 @@ export function isValidCartItem(value: unknown): value is CartItem {
     typeof item.productOrderName === "string" &&
     typeof item.productDisplayName === "string" &&
     typeof item.image === "string" &&
-    (item.sizeLabel === "200ml" || item.sizeLabel === "500ml") &&
+    isProductSize(item.sizeLabel) &&
     item.unitsPerPackage === PACKAGE_UNITS[packageType] &&
     typeof item.packagePriceKobo === "number" &&
     Number.isInteger(item.packagePriceKobo) &&

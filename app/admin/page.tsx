@@ -108,7 +108,7 @@ export default async function AdminPage() {
             </h1>
             <p className="text-[15px] leading-[1.6] text-muted">
               You are signed in with a customer account. The admin dashboard is
-              restricted to authorized Royal Veterinary Clinic staff accounts,
+              restricted to authorized Royal Lawrence Veterinary Clinic staff accounts,
               and no dashboard data is available here.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

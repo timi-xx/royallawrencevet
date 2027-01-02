@@ -2,7 +2,7 @@
 
 ## Brand Personality and Aesthetic
 
-- **Brand label:** Keep “Royal Veterinary Clinic” as supplied.
+- **Brand label:** Keep “Royal Lawrence Veterinary Clinic” as supplied.
 - **Personality:** Regal, trustworthy, warm, and boutique clinical luxury, presented with a modern minimalist layout.
 - **Color balance:** Approximately 60% warm ivory, 30% imperial navy, and 10% royal gold.
 - **Photography:** Use warm, well-lit images relevant to livestock, poultry, pigs, farmers, and veterinary care. Avoid cold blue-tinted imagery. Keep imagery relevant to Royal Lawrence’s livestock customers.
@@ -77,8 +77,8 @@ The current page loads Playfair Display, DM Sans, and Cinzel from Google Fonts. 
 - **Sticky header:** Compact brand crest and wordmark, simple navigation, auth controls (**Sign in** when signed out; **My orders** link, **Settings** link, and **Sign out** when signed in — do not display the signed-in email in the header), cart action, and a prominent Order Now action. On small screens, navigation collapses behind a menu control.
 - **Hero:** Wide static livestock-themed background image with a navy overlay, left-aligned headline, trust badges, and two clear actions to browse products or request an appointment, paired with a right-side gold-bordered photo slideshow (`16:9` frame, order: poultry, pigs, cattle) with gentle crossfade, slide indicators, keyboard controls (`ArrowLeft`/`ArrowRight`/`Home`/`End`), reduced-motion support, and auto-advance gated on Royal Intro completion.
 - **About:** Two-column section with the company introduction and urgent-care details alongside a compact clinic-credentials panel.
-- **Products:** Champagne-tinted section with four product cards in a responsive grid. Each card is an accessible button that opens a quick-add panel showing the product image, name, and existing size/price options.
-- **Quick-add panel:** Let the customer select 200ml or 500ml, then choose a single, half box of six, or full box of twelve. Show the approved price for that exact size/package option; the 500ml price is 50% higher than its matching 200ml option. Do not add color variants or invent product claims/instructions.
+- **Products:** Champagne-tinted section with six product cards in a responsive grid. Each card is an accessible button that opens a quick-add panel showing the product image, name, and existing size/price options.
+- **Quick-add panel:** Let the customer select one of the product's available sizes, then choose a single, half box of six, or full box of twelve. Show the approved price for that exact size/package option. Do not add color variants or invent product claims/instructions.
 - **Cart and checkout:** Maintain a shared cart across products and package variants. The cart shows quantities, the six-unit minimum, product subtotal, flat ₦5,000 Nigeria shipping, and total. Checkout is a separate step for customer and delivery details, then Paystack payment.
 - **Consultation:** Full-width navy feature band with consultation copy, appointment and phone actions, trust badges, and an image of veterinary care.
 - **Testimonials:** Centered section heading and a stacked card-deck slideshow (`TestimonialsSection`) showcasing one existing customer quote at a time with a light, smooth 3D half-turn `rotateY` card-flip transition (`±72°`, fixed min-height to keep section boundaries stable for `SectionRope`), subtle previous/next buttons, gold indicator pills, `1 / 4` counter, click-to-advance, keyboard controls (`ArrowLeft`/`ArrowRight`/`Home`/`End`), auto-advance pausing on hover/focus/hidden tab, and reduced-motion crossfade support.
@@ -93,7 +93,7 @@ The generated `index.html` prototype uses plain HTML, CSS, and JavaScript with C
 
 ## Design-Only Change Boundary
 
-Preserve existing site behavior, links, forms, product data, prices, and business copy when working on the prototype’s visual design. Do not add or remove functionality, change checkout behavior, or invent veterinary claims. Keep “Royal Veterinary Clinic,” “24/7 Care,” and “Board Certified” as supplied.
+Preserve existing site behavior, links, forms, product data, prices, and business copy when working on the prototype’s visual design. Do not add or remove functionality, change checkout behavior, or invent veterinary claims. Keep “Royal Lawrence Veterinary Clinic,” “24/7 Care,” and “Board Certified” as supplied.
 
 ## Open UI Decision
 

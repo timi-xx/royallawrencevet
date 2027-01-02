@@ -1,39 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cinzel, DM_Sans, Playfair_Display } from "next/font/google";
+import { fontVariables } from "@/app/fonts";
 import { MotionProvider } from "@/components/MotionProvider";
 import { CartProvider } from "@/components/CartProvider";
 import { CartDrawer } from "@/components/CartDrawer";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair-display",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: "Royal Lawrence Vet",
   description:
-    "Royal Veterinary Clinic — livestock health essentials, veterinary consultations, and animal health products.",
+    "Royal Lawrence Veterinary Clinic — livestock health essentials, veterinary consultations, and animal health products.",
   icons: {
-    icon: "/favicon-rl.png",
+    icon: [
+      { url: "/icon-crest-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-crest-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -45,7 +27,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${dmSans.variable} ${cinzel.variable}`}
+      className={fontVariables}
       suppressHydrationWarning
     >
       <head>

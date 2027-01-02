@@ -18,7 +18,7 @@ export function BrandLogo({ variant }: BrandLogoProps) {
       >
         <img
           src={BRAND_LOGO_SRC}
-          alt="Royal Veterinary Clinic crest"
+          alt="Royal Lawrence Veterinary Clinic crest"
           decoding="async"
         />
       </span>
@@ -27,10 +27,10 @@ export function BrandLogo({ variant }: BrandLogoProps) {
           className={`border-b-[1.5px] border-gold pb-[5px] font-heading font-semibold leading-none tracking-[0.015em] sm:pb-[6px] ${
             isFooter
               ? "text-[28px] text-ivory"
-              : "text-[22px] text-navy sm:text-[24px] lg:text-[29px]"
+              : "whitespace-nowrap text-[clamp(16px,5vw,22px)] text-navy sm:text-[24px] lg:text-[29px]"
           }`}
         >
-          Royal
+          Royal Lawrence
         </span>
         <span
           className={`mt-[5px] whitespace-nowrap font-sans font-bold uppercase leading-none sm:mt-[6px] ${

@@ -108,7 +108,7 @@ export default async function AdminOrdersPage() {
               Staff access required
             </h1>
             <p className="text-[15px] leading-[1.6] text-muted">
-              This page is restricted to authorized Royal Veterinary Clinic
+              This page is restricted to authorized Royal Lawrence Veterinary Clinic
               staff accounts. Customer accounts cannot view or manage other
               orders.
             </p>

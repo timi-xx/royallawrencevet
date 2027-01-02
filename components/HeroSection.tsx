@@ -37,7 +37,7 @@ export function HeroSection({
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="eyebrow-rule mb-3.5 inline-flex items-center gap-2.5 text-[12.5px] font-bold uppercase leading-tight tracking-[0.12em] text-gold [--eyebrow-rule-color:var(--brand-gold)]">
-            Royal Veterinary Clinic
+            Royal Lawrence Veterinary Clinic
           </p>
 
           <h1 className="font-heading text-[clamp(2.65rem,5.4vw,4.45rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-ivory [text-shadow:0_2px_18px_rgba(11,29,81,0.35)]">

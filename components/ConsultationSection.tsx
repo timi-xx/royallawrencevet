@@ -37,7 +37,7 @@ export function ConsultationSection({
             Direct Guidance for Your Livestock
           </h2>
           <p className="mt-[18px] max-w-[52ch] text-[1.03rem] leading-[1.75] text-[var(--text-on-dark-muted)]">
-            Request a veterinary appointment with Royal Veterinary Clinic when you
+            Request a veterinary appointment with Royal Lawrence Veterinary Clinic when you
             need advice for sick animals or guidance before placing an order.
           </p>
 

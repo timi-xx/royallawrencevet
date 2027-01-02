@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 260" role="img" aria-labelledby="title desc">
-  <title id="title">Royal Veterinary Clinic</title>
-  <desc id="desc">A navy and gold shield with an RL monogram beside the Royal Veterinary Clinic wordmark.</desc>
+  <title id="title">Royal Lawrence Veterinary Clinic</title>
+  <desc id="desc">A navy and gold shield with an RL monogram beside the Royal Lawrence Veterinary Clinic wordmark.</desc>
   <g transform="translate(20 18)">
     <path d="M112 4 206 38v76c0 61-39 103-94 124-55-21-94-63-94-124V38L112 4Z" fill="#0B1D51" stroke="#D4AF37" stroke-width="5" stroke-linejoin="round"/>
     <path d="M112 20 190 48v66c0 49-30 83-78 103-48-20-78-54-78-103V48l78-28Z" fill="none" stroke="#D4AF37" stroke-opacity=".58" stroke-width="1.5" stroke-linejoin="round"/>
@@ -10,7 +10,7 @@
     <path d="M99 181c4 7 8 10 13 13 5-3 9-6 13-13" fill="none" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g transform="translate(270 68)">
-    <text x="0" y="70" fill="#0B1D51" font-family="Georgia, 'Times New Roman', serif" font-size="76" letter-spacing="1">Royal</text>
+    <text x="0" y="70" fill="#0B1D51" font-family="Georgia, 'Times New Roman', serif" font-size="76" letter-spacing="1">Royal Lawrence</text>
     <path d="M3 91h532" stroke="#D4AF37" stroke-width="2"/>
     <text x="4" y="137" fill="#0B1D51" font-family="'DM Sans', Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="7">VETERINARY CLINIC</text>
   </g>

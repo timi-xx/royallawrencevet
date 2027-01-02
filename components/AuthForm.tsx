@@ -250,7 +250,7 @@ export function AuthForm({
 
       <div className="grid gap-2.5 border-t border-[rgba(212,175,55,0.25)] pt-4 text-center text-[13.5px] text-muted">
         <p>
-          {isSignUp ? "Already have an account?" : "New to Royal Veterinary Clinic?"}{" "}
+          {isSignUp ? "Already have an account?" : "New to Royal Lawrence Veterinary Clinic?"}{" "}
           <Link
             href={switchHref}
             className="font-semibold text-navy underline decoration-[rgba(212,175,55,0.65)] underline-offset-4 hover:text-sapphire"

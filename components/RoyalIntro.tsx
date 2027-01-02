@@ -273,7 +273,7 @@ export function RoyalIntro({
       className={rootClasses}
       role="dialog"
       aria-modal="true"
-      aria-label="Royal Veterinary Clinic intro"
+      aria-label="Royal Lawrence Veterinary Clinic intro"
     >
       <button
         ref={skipBtnRef}
@@ -381,7 +381,7 @@ export function RoyalIntro({
             width="1200"
             height="675"
             role="img"
-            aria-label="Royal gold feathers frame the edges while golden velvet curtains open to reveal the Royal Veterinary Clinic crest"
+            aria-label="Royal gold feathers frame the edges while golden velvet curtains open to reveal the Royal Lawrence Veterinary Clinic crest"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>

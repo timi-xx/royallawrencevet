@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <title>Royal Lawrence Vet</title>
-  <link rel="icon" href="royal.jpg">
+  <link rel="icon" href="public/icon-crest-192.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -766,29 +766,43 @@ p {
       <li>
         <img class="service-image" src="Royal Combact.png" alt="Royal Super Combact product" decoding="async" width="72" height="72">
         <h2>Royal (Super) Combact</h2>
-        <p>Available In - [200ml - 5L]</p>
-        <p>Prices range from &#8358;1,000 - &#8358;7,500</p>
+        <p>Available In - [500ml - 5L]</p>
+        <p>Prices range from &#8358;1,500 - &#8358;8,000</p>
       </li>
 
       <li>
         <img class="service-image" src="Solution-C.png" alt="Solution-C product" decoding="async" width="72" height="72">
         <h2>Solution-C</h2>
-        <p>Available In - [500ml & 5L only]</p>
-        <p>Prices range from &#8358;1,000 - &#8358;9,000</p>
+        <p>Available In - [250ml - 4L]</p>
+        <p>Prices range from &#8358;500 - &#8358;8,000</p>
       </li>
 
       <li>
         <img class="service-image" src="Solution-E.png" alt="Solution-E product" decoding="async" width="72" height="72">
         <h2>Solution-E</h2>
-        <p>Available In - [500ml & 5L only]</p>
-        <p>Prices range from &#8358;1,000 - &#8358;9,000</p>
+        <p>Available In - [250ml - 4L]</p>
+        <p>Prices range from &#8358;500 - &#8358;8,000</p>
       </li>
 
       <li>
         <img class="service-image" src="Royal Solution.png" alt="Royal Cure Solution product" decoding="async" width="72" height="72">
         <h2>Royal (Cure) Solution</h2>
-        <p>Available In - [200ml - 5L]</p>
-        <p>Prices range from &#8358;800 - &#8358;5,000</p>
+        <p>Available In - [500ml - 5L]</p>
+        <p>Prices range from &#8358;1,000 - &#8358;5,000</p>
+      </li>
+
+      <li>
+        <img class="service-image" src="public/product-kappasol-300.webp" alt="Kappasol 300 product" decoding="async" width="72" height="72">
+        <h2>Kappasol 300</h2>
+        <p>Available In - [250ml - 4L]</p>
+        <p>Prices range from &#8358;500 - &#8358;8,000</p>
+      </li>
+
+      <li>
+        <img class="service-image" src="public/product-royalvite-super.webp" alt="RoyalVite Super product" decoding="async" width="72" height="72">
+        <h2>RoyalVite Super</h2>
+        <p>Available In - [250ml - 4L]</p>
+        <p>Prices range from &#8358;500 - &#8358;8,000</p>
       </li>
       <button class="call-btn" onclick="openOrderModal()">Order Now</button>
     </section>
@@ -806,37 +820,55 @@ p {
           <article class="order-product">
             <img class="order-product-image" src="Royal Combact.png" alt="Royal Super Combact" width="52" height="52">
             <label><input type="checkbox" class="product-check" data-index="0"> <strong class="order-product-name">Royal Super Combact</strong></label>
-            <p class="order-product-price">From &#8358;1,000</p>
+            <p class="order-product-price">From &#8358;1,500</p>
             <div class="order-product-controls">
-              <label>Size <select class="size" title="Royal Super Combact size"><option data-price="1000">200ml</option><option data-price="1800">500ml</option><option data-price="3000">1L</option><option data-price="4800">2L</option><option data-price="7500">5L</option></select></label>
+              <label>Size <select class="size" title="Royal Super Combact size"><option data-price="1500">500ml</option><option data-price="2500">1L</option><option data-price="4000">2L</option><option data-price="7200">4L</option><option data-price="8000">5L</option></select></label>
               <div class="quantity"><button type="button" onclick="changeQty(0, -1)" aria-label="Decrease Royal Super Combact quantity">-</button><input type="text" id="qty0" value="0" readonly aria-label="Royal Super Combact quantity"><button type="button" onclick="changeQty(0, 1)" aria-label="Increase Royal Super Combact quantity">+</button></div>
             </div>
           </article>
           <article class="order-product">
             <img class="order-product-image" src="Solution-C.png" alt="Solution-C" width="52" height="52">
             <label><input type="checkbox" class="product-check" data-index="1"> <strong class="order-product-name">Solution-C</strong></label>
-            <p class="order-product-price">From &#8358;1,000</p>
+            <p class="order-product-price">From &#8358;500</p>
             <div class="order-product-controls">
-              <label>Size <select class="size" title="Solution-C size"><option data-price="1000">500ml</option><option data-price="9000">5L</option></select></label>
+              <label>Size <select class="size" title="Solution-C size"><option data-price="500">250ml</option><option data-price="1000">500ml</option><option data-price="2000">1L</option><option data-price="4000">2L</option><option data-price="8000">4L</option></select></label>
               <div class="quantity"><button type="button" onclick="changeQty(1, -1)" aria-label="Decrease Solution-C quantity">-</button><input type="text" id="qty1" value="0" readonly aria-label="Solution-C quantity"><button type="button" onclick="changeQty(1, 1)" aria-label="Increase Solution-C quantity">+</button></div>
             </div>
           </article>
           <article class="order-product">
             <img class="order-product-image" src="Solution-E.png" alt="Solution-E" width="52" height="52">
             <label><input type="checkbox" class="product-check" data-index="2"> <strong class="order-product-name">Solution-E</strong></label>
-            <p class="order-product-price">From &#8358;1,000</p>
+            <p class="order-product-price">From &#8358;500</p>
             <div class="order-product-controls">
-              <label>Size <select class="size" title="Solution-E size"><option data-price="1000">500ml</option><option data-price="9000">5L</option></select></label>
+              <label>Size <select class="size" title="Solution-E size"><option data-price="500">250ml</option><option data-price="1000">500ml</option><option data-price="2000">1L</option><option data-price="4000">2L</option><option data-price="8000">4L</option></select></label>
               <div class="quantity"><button type="button" onclick="changeQty(2, -1)" aria-label="Decrease Solution-E quantity">-</button><input type="text" id="qty2" value="0" readonly aria-label="Solution-E quantity"><button type="button" onclick="changeQty(2, 1)" aria-label="Increase Solution-E quantity">+</button></div>
             </div>
           </article>
           <article class="order-product">
             <img class="order-product-image" src="Royal Solution.png" alt="Royal Cure Solution" width="52" height="52">
             <label><input type="checkbox" class="product-check" data-index="3"> <strong class="order-product-name">Royal Cure Solution</strong></label>
-            <p class="order-product-price">From &#8358;800</p>
+            <p class="order-product-price">From &#8358;1,000</p>
             <div class="order-product-controls">
-              <label>Size <select class="size" title="Royal Cure Solution size"><option data-price="800">200ml</option><option data-price="1400">500ml</option><option data-price="2200">1L</option><option data-price="3400">2L</option><option data-price="5000">5L</option></select></label>
+              <label>Size <select class="size" title="Royal Cure Solution size"><option data-price="1000">500ml</option><option data-price="1500">1L</option><option data-price="2500">2L</option><option data-price="4200">4L</option><option data-price="5000">5L</option></select></label>
               <div class="quantity"><button type="button" onclick="changeQty(3, -1)" aria-label="Decrease Royal Cure Solution quantity">-</button><input type="text" id="qty3" value="0" readonly aria-label="Royal Cure Solution quantity"><button type="button" onclick="changeQty(3, 1)" aria-label="Increase Royal Cure Solution quantity">+</button></div>
+            </div>
+          </article>
+          <article class="order-product">
+            <img class="order-product-image" src="public/product-kappasol-300.webp" alt="Kappasol 300" width="52" height="52">
+            <label><input type="checkbox" class="product-check" data-index="4"> <strong class="order-product-name">Kappasol 300</strong></label>
+            <p class="order-product-price">From &#8358;500</p>
+            <div class="order-product-controls">
+              <label>Size <select class="size" title="Kappasol 300 size"><option data-price="500">250ml</option><option data-price="1000">500ml</option><option data-price="2000">1L</option><option data-price="4000">2L</option><option data-price="8000">4L</option></select></label>
+              <div class="quantity"><button type="button" onclick="changeQty(4, -1)" aria-label="Decrease Kappasol 300 quantity">-</button><input type="text" id="qty4" value="0" readonly aria-label="Kappasol 300 quantity"><button type="button" onclick="changeQty(4, 1)" aria-label="Increase Kappasol 300 quantity">+</button></div>
+            </div>
+          </article>
+          <article class="order-product">
+            <img class="order-product-image" src="public/product-royalvite-super.webp" alt="RoyalVite Super" width="52" height="52">
+            <label><input type="checkbox" class="product-check" data-index="5"> <strong class="order-product-name">RoyalVite Super</strong></label>
+            <p class="order-product-price">From &#8358;500</p>
+            <div class="order-product-controls">
+              <label>Size <select class="size" title="RoyalVite Super size"><option data-price="500">250ml</option><option data-price="1000">500ml</option><option data-price="2000">1L</option><option data-price="4000">2L</option><option data-price="8000">4L</option></select></label>
+              <div class="quantity"><button type="button" onclick="changeQty(5, -1)" aria-label="Decrease RoyalVite Super quantity">-</button><input type="text" id="qty5" value="0" readonly aria-label="RoyalVite Super quantity"><button type="button" onclick="changeQty(5, 1)" aria-label="Increase RoyalVite Super quantity">+</button></div>
             </div>
           </article>
         </div>
@@ -866,7 +898,7 @@ p {
   </div>
 
   <script>
-    let quantities = [0, 0, 0, 0];
+    let quantities = [0, 0, 0, 0, 0, 0];
 
     function openOrderModal() {
       document.getElementById("orderModal").style.display = "flex";

@@ -80,7 +80,7 @@ export function AdminSignInForm({ isAuthConfigured }: AdminSignInFormProps) {
           Admin sign in
         </h1>
         <p className="text-[14.5px] leading-[1.55] text-muted">
-          Sign in with an existing authorized Royal Veterinary Clinic staff
+          Sign in with an existing authorized Royal Lawrence Veterinary Clinic staff
           account to access the order dashboard.
         </p>
       </div>

@@ -59,7 +59,7 @@ export function ProductsSection({
         </motion.div>
 
         <motion.ul
-          className="services m-0 grid list-none grid-cols-1 gap-[22px] p-0 sm:grid-cols-2 lg:grid-cols-4"
+          className="services m-0 grid list-none grid-cols-1 gap-[22px] p-0 sm:grid-cols-2 lg:grid-cols-3"
           initial="hidden"
           whileInView="visible"
           viewport={SECTION_VIEWPORT_TALL}
@@ -129,7 +129,7 @@ export function ProductsSection({
               >
                 Set an appointment
               </button>{" "}
-              to consult with Royal Veterinary Clinic.
+              to consult with Royal Lawrence Veterinary Clinic.
             </span>
           </div>
 

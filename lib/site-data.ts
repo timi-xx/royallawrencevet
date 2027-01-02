@@ -1,6 +1,14 @@
+import {
+  PACKAGE_LABELS,
+  PACKAGE_UNITS,
+  formatNairaFromKobo,
+} from "@/lib/cart-utils";
 import type {
   HeroSlide,
+  PackageType,
   Product,
+  ProductSize,
+  ProductSizeOption,
   SiteContactInfo,
   Testimonial,
 } from "@/types/site";
@@ -49,6 +57,69 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const ABOUT_COPY =
   "Medicated solutions, Broad spectrum antibiotics, essential vitamins and supplements including... Anti-coccidial, Bactericidal, Fungicidal and Virucidal cures and preventions of Gumboro, Fowl thyphoid, Coccidiosis, Fowl Cholera and New Castle disease of Poultry. Solutions aiding stress especially from chilling, overheating or post vaccinations, reduction of early chick mortality or mortality due to infections susceptible to Solution-E and increase in egg production and good appetite. As we also specialize in the selling of imported poultry, poultry animal feeds, additives, medication and essentials.";
 
+type SinglePrice = readonly [size: ProductSize, nairaPerUnit: number];
+
+// Approved single-unit prices in naira, smallest size first.
+const ROYAL_COMBACT_PRICES: SinglePrice[] = [
+  ["500ml", 1500],
+  ["1L", 2500],
+  ["2L", 4000],
+  ["4L", 7200],
+  ["5L", 8000],
+];
+const ROYAL_SOLUTION_PRICES: SinglePrice[] = [
+  ["500ml", 1000],
+  ["1L", 1500],
+  ["2L", 2500],
+  ["4L", 4200],
+  ["5L", 5000],
+];
+// Shared by Solution-C, Solution-E, Kappasol 300, and RoyalVite Super.
+const STANDARD_PRICES: SinglePrice[] = [
+  ["250ml", 500],
+  ["500ml", 1000],
+  ["1L", 2000],
+  ["2L", 4000],
+  ["4L", 8000],
+];
+
+// Boxes keep the existing discount: 6 units cost 5.5x and 12 units cost 11x a single.
+const PACKAGE_PRICE_MULTIPLIERS: Record<PackageType, number> = {
+  single: 1,
+  half_box: 5.5,
+  full_box: 11,
+};
+const PACKAGE_TYPES: PackageType[] = ["single", "half_box", "full_box"];
+
+function buildPricing(
+  prices: SinglePrice[]
+): Pick<Product, "availability" | "priceRange" | "startingPrice" | "sizes"> {
+  const sizes = prices.flatMap(([size, singlePrice]) =>
+    PACKAGE_TYPES.map((packageType): ProductSizeOption => {
+      const units = PACKAGE_UNITS[packageType];
+      const price = singlePrice * PACKAGE_PRICE_MULTIPLIERS[packageType];
+      return {
+        label: `${size} - ${PACKAGE_LABELS[packageType]} (${units} ${units === 1 ? "unit" : "units"})`,
+        size,
+        packageType,
+        unitsPerPackage: units,
+        price,
+        priceKobo: price * 100,
+      };
+    })
+  );
+  const allKobo = sizes.map((option) => option.priceKobo);
+  const lowest = formatNairaFromKobo(Math.min(...allKobo));
+  const highest = formatNairaFromKobo(Math.max(...allKobo));
+
+  return {
+    availability: `Available In - [${prices[0][0]} - ${prices[prices.length - 1][0]}]`,
+    priceRange: `Prices range from ${lowest} - ${highest}`,
+    startingPrice: `From ${lowest}`,
+    sizes,
+  };
+}
+
 export const PRODUCTS: Product[] = [
   {
     index: 0,
@@ -57,17 +128,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-royal-combact.webp",
     cardAlt: "Royal Super Combact product",
     orderAlt: "Royal Super Combact",
-    availability: "Available In - [200ml & 500ml]",
-    priceRange: "Prices range from ₦1,000 - ₦16,500",
-    startingPrice: "From ₦1,000",
-    sizes: [
-      { label: "200ml - Single (1 unit)", size: "200ml", packageType: "single", unitsPerPackage: 1, price: 1000, priceKobo: 100000 },
-      { label: "200ml - Half box (6 units)", size: "200ml", packageType: "half_box", unitsPerPackage: 6, price: 5500, priceKobo: 550000 },
-      { label: "200ml - Full box (12 units)", size: "200ml", packageType: "full_box", unitsPerPackage: 12, price: 11000, priceKobo: 1100000 },
-      { label: "500ml - Single (1 unit)", size: "500ml", packageType: "single", unitsPerPackage: 1, price: 1500, priceKobo: 150000 },
-      { label: "500ml - Half box (6 units)", size: "500ml", packageType: "half_box", unitsPerPackage: 6, price: 8250, priceKobo: 825000 },
-      { label: "500ml - Full box (12 units)", size: "500ml", packageType: "full_box", unitsPerPackage: 12, price: 16500, priceKobo: 1650000 },
-    ],
+    ...buildPricing(ROYAL_COMBACT_PRICES),
   },
   {
     index: 1,
@@ -76,17 +137,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-solution-c.webp",
     cardAlt: "Solution-C product",
     orderAlt: "Solution-C",
-    availability: "Available In - [200ml & 500ml]",
-    priceRange: "Prices range from ₦1,000 - ₦16,500",
-    startingPrice: "From ₦1,000",
-    sizes: [
-      { label: "200ml - Single (1 unit)", size: "200ml", packageType: "single", unitsPerPackage: 1, price: 1000, priceKobo: 100000 },
-      { label: "200ml - Half box (6 units)", size: "200ml", packageType: "half_box", unitsPerPackage: 6, price: 5500, priceKobo: 550000 },
-      { label: "200ml - Full box (12 units)", size: "200ml", packageType: "full_box", unitsPerPackage: 12, price: 11000, priceKobo: 1100000 },
-      { label: "500ml - Single (1 unit)", size: "500ml", packageType: "single", unitsPerPackage: 1, price: 1500, priceKobo: 150000 },
-      { label: "500ml - Half box (6 units)", size: "500ml", packageType: "half_box", unitsPerPackage: 6, price: 8250, priceKobo: 825000 },
-      { label: "500ml - Full box (12 units)", size: "500ml", packageType: "full_box", unitsPerPackage: 12, price: 16500, priceKobo: 1650000 },
-    ],
+    ...buildPricing(STANDARD_PRICES),
   },
   {
     index: 2,
@@ -95,17 +146,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-solution-e.webp",
     cardAlt: "Solution-E product",
     orderAlt: "Solution-E",
-    availability: "Available In - [200ml & 500ml]",
-    priceRange: "Prices range from ₦1,000 - ₦16,500",
-    startingPrice: "From ₦1,000",
-    sizes: [
-      { label: "200ml - Single (1 unit)", size: "200ml", packageType: "single", unitsPerPackage: 1, price: 1000, priceKobo: 100000 },
-      { label: "200ml - Half box (6 units)", size: "200ml", packageType: "half_box", unitsPerPackage: 6, price: 5500, priceKobo: 550000 },
-      { label: "200ml - Full box (12 units)", size: "200ml", packageType: "full_box", unitsPerPackage: 12, price: 11000, priceKobo: 1100000 },
-      { label: "500ml - Single (1 unit)", size: "500ml", packageType: "single", unitsPerPackage: 1, price: 1500, priceKobo: 150000 },
-      { label: "500ml - Half box (6 units)", size: "500ml", packageType: "half_box", unitsPerPackage: 6, price: 8250, priceKobo: 825000 },
-      { label: "500ml - Full box (12 units)", size: "500ml", packageType: "full_box", unitsPerPackage: 12, price: 16500, priceKobo: 1650000 },
-    ],
+    ...buildPricing(STANDARD_PRICES),
   },
   {
     index: 3,
@@ -114,17 +155,25 @@ export const PRODUCTS: Product[] = [
     image: "/product-royal-solution.webp",
     cardAlt: "Royal Cure Solution product",
     orderAlt: "Royal Cure Solution",
-    availability: "Available In - [200ml & 500ml]",
-    priceRange: "Prices range from ₦800 - ₦13,200",
-    startingPrice: "From ₦800",
-    sizes: [
-      { label: "200ml - Single (1 unit)", size: "200ml", packageType: "single", unitsPerPackage: 1, price: 800, priceKobo: 80000 },
-      { label: "200ml - Half box (6 units)", size: "200ml", packageType: "half_box", unitsPerPackage: 6, price: 4400, priceKobo: 440000 },
-      { label: "200ml - Full box (12 units)", size: "200ml", packageType: "full_box", unitsPerPackage: 12, price: 8800, priceKobo: 880000 },
-      { label: "500ml - Single (1 unit)", size: "500ml", packageType: "single", unitsPerPackage: 1, price: 1200, priceKobo: 120000 },
-      { label: "500ml - Half box (6 units)", size: "500ml", packageType: "half_box", unitsPerPackage: 6, price: 6600, priceKobo: 660000 },
-      { label: "500ml - Full box (12 units)", size: "500ml", packageType: "full_box", unitsPerPackage: 12, price: 13200, priceKobo: 1320000 },
-    ],
+    ...buildPricing(ROYAL_SOLUTION_PRICES),
+  },
+  {
+    index: 4,
+    cardTitle: "Kappasol 300",
+    orderName: "Kappasol 300",
+    image: "/product-kappasol-300.webp",
+    cardAlt: "Kappasol 300 product",
+    orderAlt: "Kappasol 300",
+    ...buildPricing(STANDARD_PRICES),
+  },
+  {
+    index: 5,
+    cardTitle: "RoyalVite Super",
+    orderName: "RoyalVite Super",
+    image: "/product-royalvite-super.webp",
+    cardAlt: "RoyalVite Super product",
+    orderAlt: "RoyalVite Super",
+    ...buildPricing(STANDARD_PRICES),
   },
 ];
 

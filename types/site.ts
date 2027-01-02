@@ -1,3 +1,5 @@
+export type ProductSize = "250ml" | "500ml" | "1L" | "2L" | "4L" | "5L";
+
 export type PackageType = "single" | "half_box" | "full_box";
 
 export interface CatalogueVariant {
@@ -5,7 +7,7 @@ export interface CatalogueVariant {
   productOrderName: string;
   productDisplayName: string;
   productSlug: string;
-  sizeLabel: "200ml" | "500ml";
+  sizeLabel: ProductSize;
   packageType: PackageType;
   unitsPerPackage: 1 | 6 | 12;
   priceKobo: number;
@@ -18,7 +20,7 @@ export interface CartItem {
   productOrderName: string;
   productDisplayName: string;
   image: string;
-  sizeLabel: "200ml" | "500ml";
+  sizeLabel: ProductSize;
   packageType: PackageType;
   unitsPerPackage: 1 | 6 | 12;
   packagePriceKobo: number;
@@ -27,7 +29,7 @@ export interface CartItem {
 
 export interface ProductSizeOption {
   label: string;
-  size: "200ml" | "500ml";
+  size: ProductSize;
   packageType: PackageType;
   unitsPerPackage: 1 | 6 | 12;
   price: number;

@@ -15,7 +15,7 @@ interface AboutSectionProps {
 // 1. About + What we offer: fade in together from right to left
 const introVariants = makeSlideFromRight(0.15);
 
-// 2. Royal Veterinary Clinic / Trusted Care: follow next, fade in from bottom to top
+// 2. Royal Lawrence Veterinary Clinic / Trusted Care: follow next, fade in from bottom to top
 const clinicCardVariants = makeSlideFromBottom(0.42);
 
 // 3. Urgent Care: follow last, matching right-to-left fade in
@@ -74,7 +74,7 @@ export function AboutSection({ onOpenAppointmentModal }: AboutSectionProps) {
           variants={clinicCardVariants}
         >
           <p className="eyebrow-rule mb-3.5 inline-flex items-center gap-2.5 text-[12.5px] font-bold uppercase leading-tight tracking-[0.12em] text-gold-dark">
-            Royal Veterinary Clinic
+            Royal Lawrence Veterinary Clinic
           </p>
           <h3 className="mb-[18px] font-heading text-[1.3rem] font-semibold leading-[1.15] text-navy">
             Trusted Care

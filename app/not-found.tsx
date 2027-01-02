@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Page Not Found — Royal Veterinary Clinic",
+  title: "Page Not Found — Royal Lawrence Veterinary Clinic",
   description:
-    "The requested page could not be found. Return home or browse Royal Veterinary Clinic products.",
+    "The requested page could not be found. Return home or browse Royal Lawrence Veterinary Clinic products.",
 };
 
 export default function NotFound() {
@@ -77,7 +77,7 @@ export default function NotFound() {
                 href="/#contact"
                 className="font-bold text-navy underline decoration-gold underline-offset-4 transition-colors duration-180 hover:text-sapphire focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-gold-dark"
               >
-                Contact Royal Veterinary Clinic
+                Contact Royal Lawrence Veterinary Clinic
               </Link>
             </p>
           </section>

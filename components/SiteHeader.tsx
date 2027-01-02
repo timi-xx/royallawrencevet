@@ -59,7 +59,7 @@ export function SiteHeader() {
           <Link
             href="/"
             className="inline-flex items-center gap-3 rounded-[6px] px-1 py-1.5 text-left no-underline transition-opacity duration-180 hover:opacity-90 lg:w-auto lg:justify-start"
-            aria-label="Royal Veterinary Clinic home"
+            aria-label="Royal Lawrence Veterinary Clinic home"
           >
             <BrandLogo variant="header" />
           </Link>
