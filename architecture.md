@@ -2,7 +2,7 @@
 
 ## Stack
 
-The current public repository is `https://github.com/timi-xx/royallawrencevet`. It contains a static site built primarily in one `index.html` file, with HTML, CSS, and JavaScript in the same file, plus image assets. The homepage links to a Terms page, but no approved terms or policy content is available. The existing site is deployed through GitHub Pages. The redesign will use Next.js with the App Router and TypeScript, Tailwind CSS, and Framer Motion. Vercel is the planned host. Supabase is the selected backend for PostgreSQL data and authentication. Resend is the planned email service.
+The current public repository is `https://github.com/timi-xx/royallawrencevet`. It contains a static site built primarily in one `index.html` file, with HTML, CSS, and JavaScript in the same file, plus image assets. The approved Terms of Service are published at `/terms`. The existing site is deployed through GitHub Pages. The redesign will use Next.js with the App Router and TypeScript, Tailwind CSS, and Framer Motion. Vercel is the planned host. Supabase is the selected backend for PostgreSQL data and authentication. Resend is the planned email service.
 
 | Layer | Technology | Role |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ The current public repository is `https://github.com/timi-xx/royallawrencevet`. 
 
 ## System Boundaries
 
-- Public website — the current static site has a hero, company information, product listings, testimonials, contact form, and footer. The source homepage links to `Terms.html`, but approved terms and policy content do not exist yet. Keep this page deferred until the company provides approved content. The redesign follows the new visual context.
+- Public website — the current static site has a hero, company information, product listings, testimonials, contact form, and footer. The company-approved Terms of Service are at `/terms` (`app/terms/page.tsx`), and `/Terms.html` redirects there. No privacy policy has been approved yet. The redesign follows the new visual context.
 - Customer accounts — customers can create accounts and sign in. Signed-in customers can view their own previous orders. Both guests and signed-in customers receive a payment confirmation email with their unique order ID via Resend after server-verified payment (sent to the email address stored on the order at checkout, never read from customer profiles).
 - Product catalogue and checkout — clicking a product card opens a quick-add panel. Customers choose a product and one of its available sizes (250ml, 500ml, 1L, 2L, 4L, or 5L, depending on the product), then choose a single, half box of six, or full box of twelve, and add it to a shared cart. Each size/package combination has its own price; a half box costs 5.5x and a full box 11x the single price. Checkout is a separate step. The six-unit minimum counts actual product units inside packages. No color variants are modeled. It collects first name, last name, phone, email, optional custom-order details, shipping address, city, state/province, optional ZIP/postal code, and Nigeria-only country. The flat ₦5,000 shipping fee is added to the product subtotal. The server validates the cart and starts Paystack. Checkout blocks submission below six total product units across the cart, regardless of price.
 - Staff admin area — authorized staff can view paid orders and change delivery status. Admin accounts are created by invitation or an existing admin. Public self-signup must not grant admin access.
@@ -76,4 +76,4 @@ The current public repository is `https://github.com/timi-xx/royallawrencevet`. 
 - Should customers be able to submit reviews, or should testimonials remain staff-managed?
 - Should Resend send both application order emails and Supabase Auth emails through custom SMTP?
 - What Instagram profile should the site link to? The current source links to the Instagram homepage.
-- Approved terms of service and privacy policy content are not available; keep the page deferred.
+- Approved privacy policy content is not available; keep that page deferred.

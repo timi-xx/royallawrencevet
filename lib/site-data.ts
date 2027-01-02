@@ -22,7 +22,7 @@ export const SITE_CONTACT: SiteContactInfo = {
   email: "royallawrenceofficial@gmail.com",
   mailtoHref: "mailto:royallawrenceofficial@gmail.com",
   instagramHref: "https://instagram.com",
-  termsHref: "Terms.html",
+  termsHref: "terms",
 };
 
 export const BRAND_LOGO_SRC = "/royal-veterinary-clinic-logo-photo-feathers.svg";
